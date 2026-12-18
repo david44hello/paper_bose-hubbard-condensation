@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BoseHubbard",
+  "definition_names": [],
+  "theorem_names": [
+    "BoseHubbard.remark_2_1",
+    "BoseHubbard.remark_2_1_torus",
+    "BoseHubbard.remark_2_1_exponential",
+    "BoseHubbard.remark_2_1_exponential_torus",
+    "BoseHubbard.corollary_C_identification",
+    "BoseHubbard.corollary_C_of_theorem_A",
+    "BoseHubbard.theorem_A_hard_core_and_zero_temperature",
+    "BoseHubbard.theorem_A_prime_hard_core_and_zero_temperature",
+    "BoseHubbard.theorem_A_finite_of_theorem_A_prime_finite",
+    "BoseHubbard.hard_core_configurations_connected",
+    "BoseHubbard.trial_free_energy_bound",
+    "BoseHubbard.theorem_A_cauchy_schwarz"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
