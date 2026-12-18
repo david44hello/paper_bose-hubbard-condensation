@@ -1,0 +1,1550 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Bose-Einstein Condensation Proved in the 3D Bose-Hubbard Model at Low Filling and Temperature for Every On-Site Repulsion}, pdfauthor={Dave Goel}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremAprime}{Theorem A$'$}
+\newtheorem*{corollaryC}{Corollary C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\title[BEC in the 3D Bose--Hubbard model at low filling]{Bose--Einstein Condensation Proved in the 3D Bose--Hubbard Model at Low Filling and Temperature for Every On-Site Repulsion}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B20, 82B26, 81V73}
+\keywords{Bose--Hubbard model, Bose--Einstein condensation, off-diagonal long-range order, hard-core bosons, XY model, lattice bosons, Feynman--Kac formula}
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$First version: December 18, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The Bose--Hubbard model is the basic lattice model of interacting bosons, and in three dimensions it is expected to be Bose-condensed at low filling and
+low temperature for every strength of the on-site repulsion. At positive temperature, condensation had been proved for hard-core
+bosons at half filling, where reflection positivity applies through the spin-$\tfrac12$ XY model, and, in the grand-canonical ensemble,
+for weak on-site repulsion at small non-negative chemical potential. We prove Bose--Einstein condensation for the Bose--Hubbard model on
+$\mathbb Z^3$ with any fixed on-site repulsion $U\in(0,\infty]$, hard-core bosons included, at every sufficiently small filling $\rho$
+and every temperature $0\le T\le\rho/\log(1/\rho)$, with constants uniform for $U$ above any positive lower bound: in the canonical
+Gibbs state on periodic boxes, the zero-momentum mode carries a fraction of the particles that is bounded below uniformly in the volume
+and in the filling, and the one-particle density matrix averaged over any two distinct cells of a cubic grid of mesh of order
+$\rho^{-1/2}$ is at least
+a constant times $\rho$, at every separation (off-diagonal long-range order). The zero-mode bound also holds at a fixed small chemical
+potential, in a corresponding window of positive temperatures, and for hard-core bosons it gives transverse long-range order of the spin-$\tfrac12$ XY model in a longitudinal field near
+saturation, without any assumption on the equivalence of ensembles. The proof transfers a route-averaged comparison of Feynman--Kac path
+measures, recently developed for the continuum gas, to continuous-time lattice random walks; the new inputs are local estimates and a
+survival bound for a single bridge against all other particles, uniform for $U$ above any positive lower bound, which replace the uses of Jensen's inequality in the
+continuum argument by a normalized particle insertion, deterministic packing bounds and monotone survival products. We also show that in two dimensions this second-moment argument, with a fixed
+positive cost per route encounter, cannot give a bound uniform in the volume.
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC).\\
+2026-12-18, 12:45 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25382749}{doi:10.5281/zenodo.25382749} (latest version at \href{https://doi.org/10.5281/zenodo.25382748}{doi:10.5281/zenodo.25382748}); GitHub (tag v1): \url{https://github.com/david44hello/paper_bose-hubbard-condensation}}
+\setcounter{footnote}{1}
+
+\section{Introduction}
+\begin{itemize}[leftmargin=1.5em]
+\item We prove Bose--Einstein condensation at positive temperature for the three-dimensional Bose--Hubbard model at low filling, for
+  every fixed on-site repulsion, including hard-core bosons: in the canonical Gibbs state on periodic boxes the zero-momentum mode
+  carries a fraction of the particles bounded below uniformly in the volume, and the one-particle density matrix averaged over any
+  two distinct cells of a cubic grid of mesh of order $\rho^{-1/2}$ is bounded below by a constant times the filling, at every separation (Theorems~A and~A$'$).
+\item Previously, condensation at positive temperature was proved for hard-core bosons at half filling, where reflection positivity
+  applies through the spin-$\tfrac12$ XY model \cite{DLS,ALSSY}, and, in the grand-canonical ensemble, for weak on-site repulsion and
+  small non-negative chemical potential \cite{Sankovich}. Our bound is canonical, holds at low filling for every fixed repulsion
+  including the hard-core limit, and has constants uniform for $U$ above each positive lower bound.
+\item The bound holds at fixed magnetization and, by a direct control of the particle-number sum, at a fixed small chemical potential.
+  For hard-core bosons this gives transverse long-range order of the spin-$\tfrac12$ XY model on $\Z^3$ in a longitudinal field
+  near saturation, at positive temperature (Corollary~C and Corollary~\ref{cor:field}).
+\end{itemize}
+\paragraph{Prior results.} For lattice bosons, condensation at positive temperature has been proved in two regimes. Reflection
+positivity applies to hard-core bosons at half filling, which are the spin-$\tfrac12$ XY model in zero field: Dyson, Lieb and Simon
+proved long-range order at low temperature on $\Z^d$, $d\ge3$ \cite{DLS}; Kennedy, Lieb and Shastry proved ground-state order for all
+spins in $d\ge2$ \cite{KLS}; and Aizenman, Lieb, Seiringer, Solovej and Yngvason proved condensation, and a Mott transition, for
+hard-core bosons at mean half filling in a period-two potential, in the grand-canonical ensemble \cite{ALSSY}. Sankovich
+\cite{Sankovich13,Sankovich} proves condensation in the grand-canonical ensemble for small on-site repulsion and small non-negative
+chemical potential, through an infrared bound obtained from a Gaussian-domination inequality, which is derived from the sign of its
+derivative at $U=0$; whether that infrared bound (equation (6) of \cite{Sankovich}) holds for all $U$ and hopping strengths is left open
+there \cite[Conclusion]{Sankovich}. As far as we know, neither method
+gives condensation for a fixed on-site repulsion that is not small, or for hard-core bosons at low filling; our result covers these
+cases, in the canonical ensemble and with constants uniform for $U$ above each positive lower bound. A Mott transition for lattice
+bosons with a generalized hard-core occupancy restriction was treated by Fern\'andez, Fr\"ohlich and Ueltschi \cite{FFU}.
+
+\paragraph{Method.} In the continuum, condensation of the dilute three-dimensional Bose gas at fixed density in the thermodynamic limit
+was proved recently by a comparison of Feynman--Kac path measures along random routes of cells \cite{OAIgs,OAIdu}. We transfer this
+method to continuous-time lattice random walks with an on-site interaction. The route geometry is unchanged in three dimensions; the
+local analysis (energy and occupation estimates, isolation, single-bridge survival against all other paths, which must hold uniformly
+in $U$ including $U=\infty$) is new. For hard spheres in the continuum, \cite{OAIgs} already works with bridge laws conditioned on
+avoiding frozen paths in place of Jensen-type bounds; the point here is a lattice survival bound that holds uniformly for $U$ above
+each positive lower bound, including $U=\infty$.
+The temperature window $0\le T\le\rho/\log(1/\rho)$ is wider than the window $T\le\rho^2$ of \cite[Theorem~1.1]{OAIdu}. Every step that
+depends on $T$ holds under $T\log(1/\rho)\le\rho$; the slab ratio $\beta/\delta$ then grows only like $\log(1/\rho)$, and this is why the
+marked bins need the thresholds $\kappa B_h\ge C_1K^2$ (Section~\ref{sec:assembly}). The window is still far below the expected critical
+temperature, of order $\rho^{2/3}$; we make no claim that it is optimal.
+
+\paragraph{Two dimensions.} The method is genuinely three-dimensional. For every probability law on nearest-neighbour routes between
+two points at distance $n$ in $\Z^2$, the number $J$ of encounters of two independent routes satisfies $\mathbb E e^{\kappa J}\ge
+\big((e^\kappa-1)H_R/8\big)^{\lfloor n/(2R)\rfloor}$ for every $\kappa>0$ and every integer $R\ge1$ (Remark~\ref{rem:planar}); choosing
+$R$ large depending on $\kappa$, this grows at least exponentially in $n$ for every fixed $\kappa>0$. So the second-moment argument used here, with a fixed positive cost per encounter, cannot give a bound uniform in the
+volume in two dimensions; route arguments with scale-dependent costs are not excluded. This is consistent with the absence of
+condensation there \cite{Hohenberg}; for the Bose--Hubbard model see \cite{SPW}.
+
+\section{Model and results}
+Let $\Lambda_L=(\Z/L\Z)^3$ and, for $U\in(0,\infty]$, let
+\[
+H_{N,L}^{U}=\sum_{\{x,y\}:\,|x-y|=1}\big(-a_x^{\dagger}a_y-a_y^{\dagger}a_x+n_x+n_y\big)\;+\;\frac U2\sum_{x\in\Lambda_L}n_x(n_x-1)
+\]
+on the $N$-particle bosonic Fock sector, with $U=\infty$ meaning the hard-core constraint $n_x\in\{0,1\}$. The one-particle operator is $-\Delta$ with $\Delta f(x)=\sum_{y\sim x}(f(y)-f(x))$, and the interaction is
+$U\sum_{i<j}\mathbf 1\{x_i=x_j\}$ in first quantization (Section~\ref{sec:paths}). For $T>0$ let
+$\Gamma=e^{-H/T}/\Tr e^{-H/T}$, $\gamma^{(1)}$ its one-particle density matrix and $u_0=L^{-3/2}\mathbf 1$.
+
+\begin{theoremA}[Condensation at low filling]
+For every $U_0>0$ there are $\rho_*(U_0)>0$ and $c_*(U_0)>0$ and, for each $0<\rho<\rho_*(U_0)$, a volume $L_0(\rho,U_0)$ such that
+for every $U\in[U_0,\infty]$, every $L\ge L_0$, every $N$ with $\rho/2\le N/L^3\le2\rho$ and every $0\le T\le T_*(\rho):=\rho/\log(1/\rho)$
+(with $T=0$ meaning the ground state),
+\[
+\frac{\langle u_0,\gamma^{(1)}_{N,L,T}u_0\rangle}{N}\ \ge\ c_*(U_0).
+\]
+Thus the density threshold, the volume threshold and the constant are uniform for $U\in[U_0,\infty]$ (Section~\ref{sec:assembly}).
+\end{theoremA}
+
+\begin{corollaryC}[XY model at fixed magnetization]
+Let $U=\infty$ and identify $a_x^\dagger\leftrightarrow S_x^+$, $n_x\leftrightarrow S_x^z+\tfrac12$ on $\bigotimes_{x\in\Lambda_L}\mathbb C^2$.
+Then $H^{\infty}_{N,L}=-2\sum_{\{x,y\}:\,|x-y|=1}(S^x_xS^x_y+S^y_xS^y_y)+6N$ (a sum over unordered nearest-neighbour bonds) on the
+sector $\sum_xS^z_x=N-\tfrac12L^3$, and Theorem~A with $U_0=1$ gives, for every admissible finite-volume magnetization per site
+$\sigma=N/L^3-\tfrac12$ (so $N=(\sigma+\tfrac12)L^3$ is an integer) with $0<N/L^3<\rho_*(1)$ (so $\sigma$ is close to, but not at, the
+saturation value $-\tfrac12$), every $0\le T\le T_*(\sigma+\tfrac12)$ and $L\ge L_0(\sigma+\tfrac12,1)$,
+\[
+\frac1{L^6}\sum_{x,y\in\Lambda_L}\big\langle S_x^+S_y^-\big\rangle_{\sigma,L,T}\ \ge\ c_*(1)\,(\sigma+\tfrac12) ,
+\]
+since $N/L^3=\sigma+\tfrac12$ and $\langle u_0,\gamma^{(1)}u_0\rangle=L^{-3}\sum_{x,y}\langle a_x^\dagger a_y\rangle$; i.e.\ transverse
+long-range order of the spin-$\tfrac12$ XY model on $\Z^3$ near saturation. (Corollary~\ref{cor:field} below obtains order in a longitudinal field directly, by summing these sectors.)
+\end{corollaryC}
+
+\begin{remark}[Planar routes]\label{rem:planar}
+Let $\mu$ be any probability law on nearest-neighbour paths from $a$ to $b$ in $\Z^2$ (or a square discrete torus) with
+$\|a-b\|_\infty=n$, let $\gamma,\gamma'$ be independent with law $\mu$, and let $J=|\gamma\cap\gamma'|$ be the number of common vertices.
+Then for every $\kappa>0$, every integer $R\ge1$ and every integer $0\le k\le\lfloor n/(2R)\rfloor$,
+\[
+\mathbb E\,e^{\kappa J}\ \ge\ \Big((e^{\kappa}-1)\,\frac{H_R}{8}\Big)^{k},\qquad H_R=\sum_{r=1}^R\frac1r .
+\]
+Choosing $R$ with $(e^\kappa-1)H_R\ge16$ and $k=\lfloor n/(2R)\rfloor$ shows that $\mathbb E e^{\kappa J}$ grows at least exponentially in
+$n$ for every $\kappa>0$. \emph{Proof.} Erasing loops (deterministically) makes the paths simple, preserves independence and does not increase
+$J$. For distinct vertices $x_1,\dots,x_k\ne a$ with successive sup-distances at most $R$ (from $x_0=a$), let $p(x_1,\dots,x_k)$ be the
+probability that $\gamma$ visits them in this order, and $Q_k=\sum p(x_1,\dots,x_k)^2$, $Q_0=1$. If $kR\le n/2$, the last point
+$z=x_j$ of a prefix of length $j<k$ is at sup-distance more than $R$ from $b$, so on the event that the prefix is visited, the rest of
+the path crosses every sup-shell $S_r(z)$, $1\le r\le R$, which has at most $8r$ vertices. A shell may contain earlier prefix points, but
+a simple path visits them after $z$ with probability zero, so only new vertices contribute. Hence the conditional probabilities of
+visiting $y\in S_r(z)$ after $z$ sum to at least one, and by Cauchy--Schwarz their squares sum to at least $1/(8r)$. Summing over $r$
+and over prefixes gives $Q_{j+1}\ge(H_R/8)Q_j$ for $j<k$, so $Q_k\ge(H_R/8)^k$. A $k$-subset of $\gamma\cap\gamma'$ is visited
+by $\gamma$ in exactly one order, so $\sum p(x_1,\dots,x_k)^2\le\mathbb E\binom Jk$ by independence. Finally
+$\mathbb E e^{\kappa J}=\sum_k(e^\kappa-1)^k\,\mathbb E\binom Jk$. The proof uses only that one step changes the sup-distance to a
+fixed point by at most one, so the same bound holds for paths whose steps have sup-norm one (diagonal steps allowed). \qed
+
+In three dimensions the same expansion gives $\sum_r r^{-2}<\infty$ in place of $H_R$, consistent with bounded encounter moments
+\cite[Lemma~8.1]{OAIdu}. The remark concerns the fixed-cost second-moment argument only; it says nothing about route arguments with
+scale-dependent costs, nor about the truth of quasi-long-range order in two dimensions.
+\end{remark}
+
+\section{Strategy}
+We follow the comparison of positive path measures of \cite{OAIdu} for the continuum gas. By the Feynman--Kac formula for lattice
+bosons (continuous-time nearest-neighbour random walks with an on-site interaction weight) the condensate fraction $q_0$ is the total
+mass of a positive measure $\mu$ obtained by opening one cycle. A second measure $\nu\ll\mu$ of mass at least $a>0$ is built by
+reassigning starting points of one eligible particle per cell along a random route of cells between two distant cells, during a short
+imaginary-time slab; Cauchy--Schwarz gives $a^2\le q_0\int(\dd\nu/\dd\mu)^2\dd\mu$. In three dimensions the number of encounters of two
+independent routes has uniformly bounded exponential moments (Lemma~8.1 of \cite{OAIdu}, a statement about routes on $(\Z/n\Z)^3$ that does
+not involve the gas). An encounter of distinct nearby selected bridges has an interaction cost tending to one as $\rho\to0$, because
+a proposed lattice bridge on its cut meets a jump-regular path with separated endpoints with probability $O(r^{-1/2})$
+(Lemma~\ref{lem:loc-survive}); shared selected labels have a fixed cost, suppressed by their $O(m^{-1})$ selection probability; and
+each encounter also has a fixed selection cost. The resulting exponent $\kappa_0=2\varepsilon+O(m^{-1}+r^{-1/2})$ satisfies
+$2\kappa_0\le\alpha$ because $\varepsilon=\alpha/20$, as fixed at the start of \cite[\S8.2]{OAIdu}.
+The local estimates (energy, occupation, isolation, atypical trajectories) are reproved for lattice bosons with on-site repulsion.
+
+\section{Local estimates uniform in the repulsion}\label{sec:lattice-local}
+
+Fix $U_0>0$. We work first at $U_0\le U<\infty$, with constants
+independent of $U$. In particular, the hard-core limit will not cost
+any uniformity. We use counting measure, $V=L^3$, $\beta=T^{-1}$,
+$\rho/2\le N/V\le2\rho$ and
+$0<T\le\rho/\log(1/\rho)$, with $\rho$ sufficiently small.
+Constants may depend on
+$U_0$ and previously fixed cutoffs. The volume can always be increased
+after fixing $\rho$. The free walk jumps to each of the six neighbors at
+rate one. Its positive Hamiltonian is $-\Delta$. On labelled tuples the
+interaction is $U\sum_{i<j}\mathbf1_{\{x_i=x_j\}}$. Symmetrization of
+the trace includes the permutation average exactly once. We use sup
+distances, with periodic distances on the torus unless lifts are specified.
+
+We follow the organization of \cite[Sections 2--7]{OAIdu}. Three lattice
+features will be important. Inserting a particle must remain inexpensive
+as $U$ increases. The marked trajectories can be estimated using a walk
+that refreshes uniformly in a finite box. Finally, instead of bounding
+the expected interaction action we give a positive lower bound on the
+probability of avoiding all contacts.
+
+\subsection{Canonical free energies}
+For a one-site function $f$ write $n_f=\sum_i f(x_i)$, and use $n_B$
+for a set $B$. Denote the symmetric $j$-particle partition function
+with added potential $-n_W$ by $Z_j^{(-W)}$ and the corresponding free
+energy by $F_j^{(-W)}=-T\log Z_j^{(-W)}$. Use $F^{(-W)}(\sigma)$ for
+the expected energy minus $T$ times the von Neumann entropy in a
+trace-one state $\sigma$. Drop the superscript if $W=0$ and set $F_0=0$.
+
+\begin{lemma}\label{lem:loc-energy}
+There are $c,C>0$ such that
+\begin{align}
+ F_N&\ge c\rho N,\qquad F_{N+k}\ge F_N+c\rho k\quad(k\ge0),
+ \label{eq:loc-lower}\\
+ F_j^{(-W)}-F_{j-1}^{(-W)}&\le C\rho
+       \qquad (1\le j\le4\rho V,\quad W\ge0).
+ \label{eq:loc-upper}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+On a rectangular lattice box $B$ with integer sides between $b$ and
+$3b$, $b\ge2$, the Neumann form $\mathcal D_B$ sums squared differences
+over internal unordered edges. Uniformly in $y\in B$,
+\[
+ \|f\|_2^2\le C b^3\big(\mathcal D_B(f)+|f(y)|^2\big).
+\]
+Indeed the normalized cosine eigenvectors have sup norm at most
+$C b^{-3/2}$, and for a nonzero frequency vector $k$ the eigenvalue
+$\sum_i4\sin^2(\pi k_i/(2b_i))$ is at least $c|k|^2/b^2$, where $b_i$
+are the side lengths and $0\le k_i<b_i$. Cauchy--Schwarz in this
+basis bounds the squared difference of $f(y)$ from the mean by
+$C b^{-1}\sum_{0<|k|\le 6b}|k|^{-2}\mathcal D_B(f)
+\le C'\mathcal D_B(f)$. The variance is bounded by the spectral gap.
+In disjoint boxes of these sizes we may consequently charge
+\begin{equation}\label{eq:loc-box}
+ c b^{-3}\sum_B n_B\mathbf1_{\{n_B\ge2\}}
+\end{equation}
+to any fixed positive fraction of the kinetic and interaction energy.
+Drop edges between boxes, fix the box of each label, pair labels in each
+box disjointly, and use the inequality in the first coordinate of
+each pair with $y$ the position of the second. There are at least $j/3$
+pairs when the box contains $j\ge2$ labels.
+
+For fixed $\alpha>0$ the free heat kernel on the torus has diagonal at
+time $\alpha t$ bounded by $C_\alpha(V^{-1}+t^{-3/2})$, by the explicit
+Fourier eigenvalues. The same bound holds with killing outside a set
+$\Omega$, by restriction of paths. The ideal Bose grand partition
+function at fugacity $e^{-1}$ thus gives, in a symmetric state on
+$\Omega$ with $j$ labels,
+\begin{equation}\label{eq:loc-entropy}
+ \alpha\Tr\Big(\sum_i-\Delta_i\Big)\sigma-T S(\sigma)
+ \ge -Tj-C_\alpha T|\Omega|(V^{-1}+T^{3/2}).
+\end{equation}
+Indeed its logarithm is the sum over $l\ge1$ of the one-body heat
+traces at $\alpha l\beta$ times $e^{-l}/l$.
+Partition the torus into rounded boxes with sides comparable to
+$(4/\rho)^{1/3}$ and number at most $\rho V/4$. At least $N/2$ particles
+are in nonsingleton boxes. Applying \eqref{eq:loc-box} and reserving
+half the kinetic energy for \eqref{eq:loc-entropy} gives the first
+bound in \eqref{eq:loc-lower}. The entropy error is $o(\rho N)$,
+since $T/\rho=o(1)$ and $VT^{5/2}/(\rho N)\le 2T^{5/2}/\rho^2=o(1)$.
+The free energy per particle is nondecreasing. In a symmetric state the
+entropy $S_i$ of the normalized $i$-particle marginal is concave in $i$
+by strong subadditivity applied to two overlapping $i$-sets, with
+$S_0=0$. Thus $S_j/j\le S_{j-1}/(j-1)$ for $j\ge2$, and deleting one
+particle keeps the kinetic energy per particle and decreases the pair
+energy per particle. Apply the variational principle to the marginal
+of a minimizing state. This proves the second bound.
+
+For \eqref{eq:loc-upper}, let the new label $y$ be distinguished and
+the old tuple $X$ symmetric in its $j-1$ labels. Use the multiplier
+\[
+ J(X,y)=\frac{\mathbf1_{\{y\notin\{x_1,\dots,x_{j-1}\}\}}}
+ {\big(1-|\{x_1,\dots,x_{j-1}\}|/V\big)^{1/2}} .
+\]
+Its squared average over $y$ is one, and $J^2\le2$ at low filling.
+Choose all $H$ orthonormal plane waves with lattice energy at most
+$\rho$, so $H\ge c V\rho^{3/2}$ for large $L$. Multiply each product
+of an old Gibbs eigenvector $\psi(X)$ and such a plane wave by $J$.
+The results are normalized. For adjacent old configurations $X,X'$,
+the mean square in $y$ of $J(X,y)-J(X',y)$ is at most $C/V$, since
+at most two sites change occupancy. Expanding the old edge energy,
+the excess over $|\psi(X)-\psi(X')|^2$ is at most
+$C(|\psi(X)|^2+|\psi(X')|^2)/V$. The total excess is $O(j/V)$.
+The new kinetic cost is at most $C(\rho+j/V)$ by the product
+difference inequality, since at most $6(j-1)$ edges meet an occupied
+site. All old diagonal terms are unchanged, the new pair energy is zero,
+and the new external energy is nonpositive.
+
+Mix these vectors with their old Gibbs probabilities divided by $H$.
+If $D$ is the diagonal matrix of input probabilities, the Gram matrix
+$G$ of the weighted output vectors has diagonal $D$ and
+$G\le 2D$, by the multiplier bound. Its nonzero spectrum is the output
+spectrum. Logarithmic operator monotonicity gives
+$\Tr G(\log G-\log D)\le\log 2$ (regularize at zero), so the entropy
+has dropped by at most $\log 2$ from the input entropy, which includes
+$\log H$. The distinguished-label partition function is at most $j$
+times the bosonic partition function by keeping the permutations fixing
+$y$ in the nonnegative trace expansion. The net upper cost is therefore
+at most $C\rho+T\log(2j/H)\le C'\rho$, using
+$2j/H\le C\rho^{-1/2}$ and $T\log(1/\rho)\le\rho$.
+\end{proof}
+
+\subsection{Occupations and isolation}\label{sec:loc-occup}
+Set
+\[
+ n=\lfloor L\sqrt{\rho}/K\rfloor,\qquad s=L/n,\qquad M=n^3,\qquad
+ m=N/M,\qquad \delta=s^2,\qquad r=\zeta\rho^{-1/3}.
+\]
+Here $K\ge1$ is large and $0<\zeta\le1$ will be small. Use the periodic
+grid with consecutive boundaries $\lfloor is\rfloor$ in each coordinate.
+Thus $K/\sqrt{\rho}\le s\le2K/\sqrt{\rho}$, $m\asymp K^3\rho^{-1/2}$
+and $\beta>2\delta$. For a union $B$ of $b$ cells, $|B|=(1+O(1/s))bs^3$.
+Let $\varphi_B(x)=\exp(-d(x,B)/s)$, and write $\mathbb P$ for the
+position law of the canonical Gibbs state. A particle is nonisolated
+when another particle is at distance at most $r$. Write $I_B$ for their
+number in $B$.
+
+\begin{lemma}\label{lem:loc-occup}
+With fixed $K$ sufficiently large there exist
+$0<b_-<1/4$, $b_+>4$ and $c,C>0$ such that
+\begin{align}
+ \langle n_B\rangle_{j,-W}&\le C\rho |B|
+       &&(j\le N,\ 0\le W\le\rho),\label{eq:loc-mean}\\
+ \log\mathbb E e^{2\lambda n_{\varphi_B}}&\le C\lambda\rho |B|
+       &&(0\le\lambda\le1),\label{eq:loc-exp}\\
+ \mathbb P(I_B\ge k)&\le \exp(C\lambda_0\zeta^3\rho |B|-\lambda_0 k),
+       &&\lambda_0=r\sqrt{\rho}.\label{eq:loc-isolation}
+\end{align}
+Also $\mathbb E n_Q^2\le Cm^2$ for each cell $Q$, and
+\begin{equation}\label{eq:loc-occupation}
+ \mathbb P(n_Q<2b_-m\ \forall Q\subset B)
+ +\mathbb P(n_Q>b_+m/2\ \forall Q\subset B)\le C e^{-cmb}.
+\end{equation}
+In \eqref{eq:loc-occupation} $Q$ ranges over cells. The constants
+are independent of decreasing $\zeta$.
+\end{lemma}
+
+\begin{proof}
+We detail the lattice versions of the localization and tilting
+arguments of \cite[Section 4]{OAIdu}. For masks $p^2+q^2=1$ with
+$p$ supported on $\Omega$, the one-particle isometry $f\mapsto(pf,qf)$
+induces an isometry on symmetric tensors. Dephase by the number $i$
+of particles of the first color and take the two conditional marginal
+states $\sigma_{1,i},\sigma_{2,i}$, with sector probabilities $w_i$.
+Dropping cross interactions and using entropy subadditivity gives
+\begin{equation}\label{eq:loc-ims}
+ F^{(-W)}(\sigma)+\langle n_E\rangle_\sigma\ge
+ \sum_i w_i\big(F^{(-W)}(\sigma_{1,i})+F^{(-W)}(\sigma_{2,i})\big)
+ -T H(w),
+\end{equation}
+where $E(x)=\frac12\sum_{y\sim x}[(p(x)-p(y))^2+(q(x)-q(y))^2]$.
+The edge estimate follows by expansion and $2|ab|\le |a|^2+|b|^2$.
+The first color uses zero extension outside $\Omega$. The distribution
+of colors at fixed positions is independent with probabilities $p^2$,
+so $\sum iw_i=\langle n_{p^2}\rangle_\sigma$ and the Shannon entropy
+$H(w)\le C+\sum iw_i$ by comparison with the geometric distribution.
+
+For a real symmetric position function $G$, let $g=e^G$,
+$M_g=\mathbb E g^2$, $\sigma_g=g\Gamma g/M_g$, and denote expectation
+there by $\mathbb E_g$. If $G$ has uniformly bounded edge increments,
+\begin{equation}\label{eq:loc-tilt}
+ F(\sigma_g)-F_N\le
+ C\mathbb E_g\sum_{X'\sim X}(G(X')-G(X))^2
+ + T(2\mathbb E_g G-\log M_g).
+\end{equation}
+Here neighbors move one label by one step. The state
+$\tau=\Gamma^{1/2}g^2\Gamma^{1/2}/M_g$ has the same nonzero spectrum.
+The energy difference is exact. The Hamiltonian $H=H_N$ commutes with
+$\Gamma$, has off-diagonal entries $-1$ on edges and an arbitrary
+diagonal (the interaction), so
+\[
+ M_g\Tr H(\sigma_g-\tau)
+ =\Tr\Gamma\big(gHg-\tfrac12(g^2H+Hg^2)\big)
+ =\sum_{\{X,X'\}}\operatorname{Re}\Gamma(X,X')\,(g(X)-g(X'))^2 ,
+\]
+the sum running over unordered edges; the diagonal interaction
+cancels identically. Use
+$|\Gamma(X,X')|\le(\Gamma(X,X)\Gamma(X',X'))^{1/2}$,
+$(g(X)-g(X'))^2\le Cg(X)g(X')(G(X)-G(X'))^2$ and the two-square
+inequality; since $g(X)^2\Gamma(X,X)/M_g$ is the position density of
+$\sigma_g$, this gives the first term of \eqref{eq:loc-tilt},
+uniformly in $U$. The remaining free-energy excess is
+$T D(\tau\Vert\Gamma)$, at most $T(2\mathbb E_gG-\log M_g)$ by
+monotonicity of relative entropy under preparation of the same
+conditional states from the two position laws. Indeed, those states
+are the normalized rank-one matrices obtained by sandwiching the
+position projectors with $\Gamma^{1/2}$.
+
+Take $p_h=1$ within $hs$ of $B$, tapering to zero by a cosine over
+the next distance $s$, with the complementary sine for $q_h$.
+An enclosing union of cells has volume $\le C(h+4)^3|B|$.
+With $D_0=H_0\rho$ and $H_0$ a large fixed number, partition into
+rounded boxes of side comparable to $D_0^{-1/3}$. At most
+$CD_0(h+4)^3|B|$ meet the support. For the first color use
+\eqref{eq:loc-box} and \eqref{eq:loc-entropy}, retaining a fixed
+fraction of kinetic and pair energy in reserve. The cost is at least
+$(cD_0-C\rho)i-CD_0^2(h+4)^3|B|$, including the external potential
+and sector entropy. Indeed $T=o(\rho)$,
+$T^{5/2}=o(\rho^2)$ and $T=o(\rho^2|B|)$ for
+nonempty $B$ since $|B|\ge c s^3$. For the second color use
+\eqref{eq:loc-upper} backwards.
+Integrate \eqref{eq:loc-ims} over $h\ge0$ with density $e^{-h}$.
+The averaged $p_h^2$ dominates $\varphi_B$ and the averaged $E$ is at
+most $Cs^{-2}\varphi_B$, since an edge extends the transition region
+by at most one lattice spacing. Hence for $j\le N$ and $0\le W\le\rho$,
+\begin{equation}\label{eq:loc-control}
+ F^{(-W)}(\sigma)-F_j^{(-W)}\ge
+ (cH_0\rho-C\rho-Cs^{-2})\langle n_{\varphi_B}\rangle_\sigma
+ -C H_0^2\rho^2|B|.
+\end{equation}
+This gives \eqref{eq:loc-mean}. With $G=\lambda n_{\varphi_B}$, the
+squared edge increments sum to at most $C\lambda^2s^{-2}n_{\varphi_B}$.
+Absorb this and $2T\lambda n_{\varphi_B}$ by increasing $H_0$.
+Integrating $\partial_\lambda\log M_g=2\mathbb E_g n_{\varphi_B}$
+gives \eqref{eq:loc-exp}, hence the upper occupation tail by Markov
+and $\mathbb E n_Q^2\le C m^2$ by tail integration.
+
+For the lower tail, in every test cell use a cosine mask equal to one
+in the middle cube of radius $s/4$, zero outside radius $s/3$.
+Choose $0\le\varphi\le1$ supported inside these cells and one on
+these supports and their neighbors. It can be chosen as the square
+of a $C/s$-Lipschitz cutoff that vanishes outside radius $5s/12$ in
+each cell, hence at distance at least one from the complement of the
+cells, with sum of squared edge increments at
+$x$ bounded by $Cs^{-2}(\varphi(x)+s^{-2}\mathbf1_B(x))$.
+Let $\phi$ be the normalized equal-weight sum of disjoint normalized
+bumps of radius $s/8$ in the cells, with energy $\le C/s^2$ and
+$\|\phi\|_\infty^2\le C/|B|$. Insert $k=\lfloor\eta\rho|B|\rfloor$
+particles into the second color, with $\eta>0$ small and fixed, in
+the normalized product of $\phi$ restricted to distinct positions.
+The old second color and added particles have separated supports,
+so normalized symmetrization is isometric, preserves entropy and
+adds their kinetic energies. The new interaction vanishes.
+The cost of the added state's kinetic energy is
+$\le Ck/s^2+C k^2/|B|$. Indeed, condition on the positions of the
+other $k-1$ labels. Deleting their sites from $\phi$ retains squared
+norm at least $1-Ck/|B|\ge1/2$ and adds at most
+$Ck\|\phi\|_\infty^2$ to twice the original edge energy.
+
+With $i$ first-color particles, apply \eqref{eq:loc-lower} at $N+k$
+then \eqref{eq:loc-upper} backwards $i$ times. Use
+\eqref{eq:loc-entropy} for the first color and note that the
+localization error in \eqref{eq:loc-ims} is bounded by
+$Cs^{-2} n_\varphi$. First take $\eta$ small, then $K$ large, to get
+\[
+ F(\sigma)-F_N\ge c'\rho^2|B|-C\rho\langle n_\varphi\rangle_\sigma .
+\]
+Here $k\ge\eta\rho |B|/2$ after dilution. To apply \eqref{eq:loc-tilt}
+with $G=-\lambda n_\varphi$, $0\le\lambda\le1$, combine the last
+lower bound with \eqref{eq:loc-control} for $W=0$. A convex
+combination, with a sufficiently small coefficient on
+\eqref{eq:loc-control}, keeps at least half of $c'\rho^2 |B|$ and
+provides a positive multiple of $\rho\langle n_B\rangle_\sigma$.
+This absorbs $Cs^{-4}\mathbb E_g n_B$.
+Writing $f(\lambda)=-\log M_g$, we obtain
+$C\rho f'(\lambda)+Tf(\lambda)\ge c''\rho^2|B|$,
+where $f'=2\mathbb E_g n_\varphi\ge0$.
+Thus $f(1)\ge c'''\rho|B|$ for small $\rho$, by integrating until
+this threshold is reached. On the shortage event
+$n_\varphi\le2b_-mb$, giving the claimed estimate for small $b_-$.
+
+Finally tile by rounded boxes of side comparable to $r$. For each
+box meeting $B$ take a cutoff $\chi$ equal to one on a concentric
+enlargement by $r$, vanishing beyond an enlargement by $2r$, with
+Lipschitz constant $C/r$. Put $Q'=\sum_\chi(n_\chi-1)_+$.
+Then $I_B\le2Q'$ and the squared edge increments of $Q'$ sum to at
+most $Cr^{-2}n_{B'}$ for a coarse cover $B'$ of all enlarged boxes
+and their one-edge collars, with $|B'|\le C|B|$.
+In \eqref{eq:loc-control} for $B'$ the reserved energy contributes
+$c r^{-3}\langle Q'\rangle_\sigma$ by \eqref{eq:loc-box}, dividing
+the enlarged boxes among boundedly many disjoint families.
+All their particles are in the first color because every $p_h$ is
+one there. Apply \eqref{eq:loc-tilt} with $G=\lambda Q'$ for
+$0\le\lambda\le\lambda_0$. The gradient costs at most
+$C\rho\mathbb E_g n_{B'}$ and is absorbed by $H_0$, chosen large
+from the outset. The entropy costs at most $2T\lambda\mathbb E_g Q'$
+and is absorbed by the reserved term. Consequently
+$\mathbb E_g Q'\le C r^3\rho^2 |B|=C\zeta^3\rho |B|$.
+Since $\partial_\lambda\log\mathbb E e^{2\lambda Q'}=2\mathbb E_g Q'$,
+integration gives
+$\log\mathbb E e^{2\lambda_0 Q'}\le C\lambda_0\zeta^3\rho|B|$.
+On $I_B\ge k$ one has $2\lambda_0 Q'\ge\lambda_0 k$.
+This gives \eqref{eq:loc-isolation} by exponential Markov.
+\end{proof}
+
+\subsection{Closed slabs and atypical visitors}\label{sec:loc-marks}
+
+Consider a labelled slab of duration $\delta$, closed by the symmetric
+outer kernel of duration $\beta-\delta$ and divided by $Z_N$.
+This gives a probability law $\mathbb P_{\rm cl}$ by the semigroup
+property. In the slab use independent walk kernels weighted by the
+exponential of minus the integrated pair interaction. The formula
+follows by conditioning on the jumps, or by the product formula for
+finite matrices. Symmetric position events at any single time have
+the law $\mathbb P$ by cyclicity. Lifts record actual nearest-neighbor
+jumps. For a specified lift the free kernel is that on $\Z^3$.
+We use the following elementary estimates also for walks with constant
+jump rates $e^{\lambda_i}$ and $e^{-\lambda_i}$ in the two directions
+of axis $i$, with $|\lambda_i|\le1$. Their drift is
+$v_i=2\sinh\lambda_i$. For $t\ge1$ the free kernel $k_t^v(z)$ satisfies
+\begin{align}
+ k_t^v(z)&\le C t^{-3/2}
+   \exp[-c\,d'\min(1,d'/t)],\qquad d'=|z-vt|_\infty ,
+ \label{eq:loc-heat}\\
+ k_t^v(z)&\ge c_B t^{-3/2}\qquad (d'\le B\sqrt t).
+ \label{eq:loc-clt}
+\end{align}
+Indeed the absolute value of the characteristic function on
+$[-\pi,\pi]^3$ is bounded by $e^{-ct|\theta|^2}$. Fourier inversion
+after rescaling by $\sqrt t$ and centering gives the Gaussian local
+limit uniformly in the indicated tilts. This follows by uniform Taylor
+expansion on compact rescaled frequency sets, dominated by the same
+Gaussian, with covariance diagonal $2\cosh\lambda_i$. Compact remaining
+time intervals use positivity. The exponential martingale in each
+coordinate with parameter of size $c\min(1,b/t)$ bounds the probability
+of a centered excursion larger than $b$ up to time $t$ by
+$C\exp[-cb\min(1,b/t)]$. Splitting at $t/2$ and applying the uniform
+kernel bound on the complementary half gives \eqref{eq:loc-heat}.
+
+Fix a large $D$, put $R=D+30$, $A_0=10R$, $A=20R$. A visitor to cell
+$Q$ is any path reaching the $As$-neighborhood of $Q$ during the slab.
+Take a fixed power of two $P\ge 2(D+10)$, to be chosen sufficiently
+large below, and set $u=\delta/P$. Use the dyadic subdivision
+$t_0=\delta\,2^{-j_0}\in[r,2r)$. We always take $\rho$ small enough
+that $t_0<u$.
+A path is called regular when
+\begin{enumerate}[label=(\roman*)]
+\item it stays within $r/10$ of its respective lifted endpoint in
+each boundary interval of duration $t_0$,
+\item it makes at most $100t$ jumps on every $[t,2t]$ for
+$t=t_0,2t_0,\dots,\delta/4$ and the reversed windows, and
+\item it makes at most $100u$ jumps on each of the $P$ consecutive
+steps of duration $u$.
+\end{enumerate}
+Endpoint conventions at jumps on deterministic subdivision times are
+immaterial. A macro failure is an excursion farther than $Ds$ from
+the lifted end.
+For a collection $\mathcal B$ of $b$ cells let $J_{\mathcal B}$ count
+macro failures with end there, $V_Q$ count visitors to $Q$, and
+$I_Q^*$ count irregular visitors. These counts include all labels.
+
+\begin{lemma}\label{lem:loc-visits}
+For $D$ sufficiently large,
+\begin{align}
+ \log\mathbb E_{\rm cl}e^{J_{\mathcal B}}
+   &\le C e^{-c D^2}m b,\label{eq:loc-macro}\\
+ \mathbb P_{\rm cl}(V_Q>Hm/2\ \forall Q\in\mathcal B)
+   &\le C e^{-c m b},\label{eq:loc-many}\\
+ \mathbb P_{\rm cl}(I_Q^*\ge1\ \forall Q\in\mathcal B)
+   &\le C e^{-c\sqrt r\, b}.\label{eq:loc-irreg}
+\end{align}
+In the first bound $c,C$ are independent of $D$.
+In the other two they may depend on $A$. We may choose $H$ before
+choosing $P$.
+\end{lemma}
+
+\begin{proof}
+Starting at time zero record a stop each time the lift first reaches
+sup distance at least $s$ from its preceding stop, counting the
+initial position as the reference for the first exit. Let $l$ be one
+plus the number of exits. A path in the dyadic bin $h\le l<2h$ fits
+in at most $2h$ balls of radius $2s$, has diameter at most $5hs$, and
+visits at most $C_A h$ cells. Write $b_h=h\min(h,s)$.
+
+The unnormalized kernel of the bin is bounded pointwise on the torus
+by $Cs^{-3}e^{-c b_h}$. In fact, if $l\ge h$ with $h$ large, one
+half interval contains at least $c h$ disjoint subintervals of
+displacement at least $s$. This forces at least $c' h$ successive
+exits at threshold $s/3$ in that half measured from its boundary
+endpoint, using reversal for the second half. Between two such exits
+the diameter is less than $2s/3$ except for a possible unit overshoot,
+and each exit time accounts for at most two of the disjoint intervals.
+Among the first $\lfloor c'h\rfloor$ exits at least half must have
+duration $\le Cs^2/h$. The excursion bound just proved (valid also at
+shorter times by the same martingale) and the strong Markov property
+give $2^{O(h)}(C e^{-c\min(h,s)})^{c''h}$. Use the torus heat kernel
+bound $Cs^{-3}$ on the other half, and increase the constant for
+bounded $h$. Similarly irregularity alone has kernel at most
+$Cs^{-3}e^{-cr}$ by the excursion bound, the rate-six Poisson tail,
+and summation over the windows, each contained in one half. The factor
+$P e^{-cu}$ is absorbed by dilution. Taking a geometric mean gives
+$Cs^{-3}e^{-c(b_h+r)}$ for an irregular bin.
+
+We give the marking argument, including the lattice substitute for
+the restricted heat kernels of \cite[Section 6]{OAIdu}.
+For macro failures mark one label by the factor $e-1$ on failure
+and end in the tested union. Its bin necessarily has $h\ge D/5$.
+For long visitors mark by $e^{\lambda l}-1$ when $h\ge h_0$ and a
+tested cell is visited. Here $h_0$ is a sufficiently large fixed dyadic
+constant and $\lambda>0$ is small and fixed. For irregular visitors
+mark instead by $e^{\lambda\sqrt r\,l}-1$ in all bins on irregularity
+and a visit. Use the three marking arguments separately. The marked
+kernels per bin are bounded by
+\[
+ C s^{-3}e^{-c B_h},\qquad
+ B_h=b_h\ \text{in the first two cases},\qquad B_h=b_h+r\
+ \text{in the third}.
+\]
+Indeed $\sqrt r\, h\le C(b_h+r)$ since $s\ge\sqrt r$.
+Multiplying one plus the marking factors over labels produces the
+desired exponential moment.
+
+Assign a marked path to a tested cell $Q$ containing its end in
+the first case, or choose a visited tested cell in the other two.
+Use a color for each $(Q,h)$ supported on a box $\Omega_{Q,h}$ about
+$Q$ of radius $(B_0+6h+3)s$, where $B_0=0$ for the first marking
+and $B_0=A$ otherwise. The box may wrap or fill the torus. Use a
+multiplier $0\le p_{Q,h}\le1$, equal to one up to distance
+$(B_0+6h)s$ from $Q$, tapering to zero over distance $s$. Both
+endpoints lie where it equals one. Write $\Pi_{Q,h}$ for orthogonal
+projection on the constant on this box. The marked color operator is
+\[
+ H_{Q,h}=\delta^{-1}(1-\Pi_{Q,h})+g_h,\qquad
+ g_h=\kappa B_h/\delta,\qquad \eta_h=e^{-\kappa B_h}.
+\]
+For sufficiently small fixed $\kappa$ the bin kernel is dominated by
+$\eta_h p_{Q,h} e^{-\delta H_{Q,h}}p_{Q,h}$, since every entry of the
+middle kernel is at least
+$(1-e^{-1})e^{-\kappa B_h}/|\Omega_{Q,h}|$ and
+$|\Omega_{Q,h}|\le C(B_0+h+4)^3s^3$.
+For the first two markings enlarge $D$ and $h_0$, respectively,
+so that $\kappa B_h\ge C_1 K^2$ throughout the bins used, where
+$C_1=\max(16,8C_F+2)$ and $C_F$ is the constant in \eqref{eq:loc-upper}.
+For the third marking this follows by decreasing $\rho$.
+All these assertions hold with finite bin truncations, to which we
+restrict until taking monotone limits.
+
+Augment the one-particle space by the marked colors. On symmetric
+tensors of order $N$ let $\mathcal H$ have the original kinetic and
+interaction terms among original-color particles only and the displayed
+one-body operators on marked colors. Let
+\[
+ v f=(f,(\sqrt{\eta_h}\,p_{Q,h} f)_{Q,h}),\quad
+ \mathcal V=v^{\otimes N},\quad
+ a(x)=\tfrac12\log\big(1+\sum_{Q,h}\eta_h p_{Q,h}(x)^2\big),
+ \quad A_N=n_a .
+\]
+On the enlarged space $A_N$ uses the same site multiplier in every
+color. It intertwines with $\mathcal V$, and
+$\mathcal V^*\mathcal V=e^{2A_N}$ on the original space.
+In particular $J_c=e^{-A_N}\mathcal V=\mathcal V e^{-A_N}$ is an
+isometry and
+\[
+ \mathcal V^* e^{-\delta\mathcal H}\mathcal V
+ =J_c^*(e^{A_N}e^{-\delta\mathcal H}e^{A_N})J_c .
+\]
+Expanding the marking product and dropping the nonnegative interaction
+action incident to marked paths gives pointwise kernel domination by
+$\mathcal V^* e^{-\delta\mathcal H}\mathcal V$. Compose with the
+nonnegative symmetric outer kernel. Schatten H\"older with exponents
+$\beta/(\beta-\delta)$ and $\beta/\delta$, followed by compression
+min--max for this isometry, bounds the moment by
+\begin{equation}\label{eq:loc-marktrace}
+ \left(\frac{\Tr(e^{A_N}e^{-\delta\mathcal H} e^{A_N})^{\beta/\delta}}
+ {Z_N}\right)^{\delta/\beta}.
+\end{equation}
+Here and below the numerator trace is in the enlarged symmetric space.
+
+To control the power in \eqref{eq:loc-marktrace}, put
+$\Sigma=\sum_h(B_0+h+4)^3\eta_h$ over the allowed bins.
+There is a nonnegative potential $W$ on the original lattice such that
+\[
+ W(x)\le\frac C\delta\sum_{Q,h}\eta_h\mathbf1_{\Omega_{Q,h}}(x),
+ \quad \|W\|_\infty\le C\Sigma/\delta,
+ \qquad w=C\Sigma/\delta
+\]
+and the numerator is at most $\Tr e^{-\beta\mathcal H'}$,
+where $\mathcal H'$ subtracts $W$ on original particles and the
+constant $w$ on marked particles. Here is the verification. Put
+$Y_t=e^{(2t/\delta-1)A_N}e^{-t\mathcal H}e^{A_N}$.
+In the real part of the conjugated form on a one-particle jump edge
+$x,y$ of rate $q(x,y)$ the loss is at most
+\[
+ q(x,y)\big(\cosh(a(x)-a(y))-1\big)
+      (|f(x)|^2+|f(y)|^2)
+\]
+by direct expansion, since $|2t/\delta-1|\le1$.
+At an original site, add $2a(x)/\delta$ from differentiation.
+The edge increments are bounded by
+$C s^{-1}\sum_{Q,h}\eta_h\mathbf1_{\Omega_{Q,h}}(x)$
+by the padding. The local sum is $O(\Sigma)$ by the count of possible
+centers, so the asserted $W$ suffices. On a marked box,
+$\|a\|_\infty=O(\Sigma)$ and the total jump rate is at most
+$1/\delta$, giving $w$. The losses are additive in the labels, as
+one jump changes just one position. Thus
+$\tfrac12\partial_t\|Y_t f\|^2\le-\langle Y_t f,\mathcal H'Y_t f\rangle$.
+On the $k$th exterior power the same calculation uses the sum of
+$k$ copies of $\mathcal H'$, whose lowest eigenvalue is the sum of
+its $k$ lowest eigenvalues $E_i$. Since $Y_0=1$ and $Y_\delta$ is
+positive, its eigenvalues $x_i$ in decreasing order satisfy
+$\sum_{i\le k}\log x_i\le-\delta\sum_{i\le k}E_i$ for every $k$.
+Taking maxima after subtracting $kt$ gives the corresponding inequality
+for sums of positive parts above $t$. Integrate against
+$q^2e^{qt}\,dt$ for $q=\beta/\delta$ to obtain the trace bound.
+
+We may ensure $C\Sigma/\delta\le\rho/4$ by the bin thresholds.
+Estimate the original-color partition function at $j\le N$ by
+integrating the expectation of $n_W$ along $-tW$, $0\le t\le1$,
+using \eqref{eq:loc-mean} on cell covers of the boxes. By
+\eqref{eq:loc-upper} this gives
+\[
+ \log(Z_j^{(-W)}/Z_N)
+ \le C_F\beta\rho(N-j)+C\beta \rho b s^3\Sigma/\delta .
+\]
+In the symmetric direct-sum decomposition there is one sector per
+list of color occupations and no multinomial factor. Each marked
+particle can pay $w+C_F\rho$ from $g_h/2$, since $\rho\delta\le4K^2$
+gives $g_h/2\ge C_1\rho/8\ge(C_F+1/4)\rho$. Dropping the marked total-number
+constraint, each box contributes at most
+$2|\Omega_{Q,h}|e^{-\beta g_h/2}$ to the logarithm of the resulting
+grand partition function, by its dimension and gap. As
+$\beta/\delta\ge\log(1/\rho)/(4K^2)$ and $\kappa B_h\ge16K^2$,
+we have $e^{-\beta g_h/2}\le \rho e^{-\kappa B_h}$ for small $\rho$.
+Indeed split $\beta g_h/2$ equally, using $\beta/\delta\ge4$
+for the second half.
+After the exponent in \eqref{eq:loc-marktrace} the total logarithm
+is therefore bounded by
+\begin{equation}\label{eq:loc-markcost}
+ C m b\sum_h (B_0+h+4)^3 e^{-\kappa B_h}.
+\end{equation}
+No constants depend on the bin truncation.
+
+This proves \eqref{eq:loc-macro}, because for $s\ge D$ and $h\ge D/5$,
+$b_h\ge cDh$. For \eqref{eq:loc-many}, the short-bin visitors counted
+over all tested cells are bounded by $C_A h_0$ times the number of end
+positions in a fixed enlargement of the union, whose exponential
+tail follows from \eqref{eq:loc-exp}. For the long bins each path
+contributes at most $C_A l$ visits. Apply exponential Markov to the
+second marking and take $H$ large. For \eqref{eq:loc-irreg} one needs
+a sum of $l$ at least $b/C_A$ over irregular visitors. The third
+marking costs $O(m b e^{-c r})=o(b)$ in \eqref{eq:loc-markcost},
+and Markov gives the assertion.
+\end{proof}
+
+\subsection{Anchor tests and their stability}
+
+Use the following auxiliary walk law $\mathcal W_a$ from a site $a$.
+Choose $v$ uniformly in $[-4s/u,4s/u]^3$ and run the walk of drift
+$v$ from \eqref{eq:loc-heat}, projecting onto the torus. Its rates
+are bounded uniformly for large $s$ since $P$ is fixed.
+For a collection of fixed paths $\mathcal F$ define
+\[
+ A^-(a;\mathcal F)=
+ \sum_{\omega\in\mathcal F:\ \min_t d(\omega(t),a)\le A_0s}
+ \mathcal W_a\big(X_t=\omega(t)\text{ for some }t\in[t_0,u]\big).
+\]
+Define $A^+$ by using reversed paths. The time-reversed path at
+a jump can be taken right-continuous, and ties at a prescribed time
+have probability zero under the walk measures used here.
+
+\begin{lemma}\label{lem:loc-scores}
+Each regular path contributes at most $C/\sqrt r$ to either score.
+For a set $\mathcal D$ of anchors mutually more than $r$ apart, the
+sum over $\mathcal D$ of the contributions of one regular path is
+at most $C(r^{-1/2}+u/r^3)$. The sum over all lattice anchors
+is at most $Cu$. The constants here are independent of $P$.
+\end{lemma}
+
+\begin{proof}
+Fix the drift first, and discard the spatial restriction for an upper
+bound. On a window $[t,2t]\subset[t_0,u]$ with dyadic $t$ the density
+of a walk started at $a$ is at most $Ct^{-3/2}$. At each time $t'$
+in this window the sum of the densities at any specified site over
+$\mathcal D$ is bounded by $C(t^{-3/2}+r^{-3})$. Indeed, sum
+\eqref{eq:loc-heat} over the periodic lifts of the anchors, which
+are still $r$-separated, translated together by $vt'$. A ball of
+radius $b'$ contains at most $C(1+b'/r)^3$ such points. Sum on
+shells of width $\sqrt t$ with exponentially decreasing bounds.
+Over all sites as starting points the sum is exactly one.
+For a hit one must coincide at the initial time, or at a jump of
+one of the paths. For jumps of the fixed path there are at most
+$100t$ specified times. For jumps of the free walk, integrate the
+rates from the six neighbors of the target, at most a constant
+times the same density bound over the window. This multiplies
+each bound by at most $Ct$. Sum the resulting geometric series in
+$t$ and average the drift. Time reversal gives the other score.
+\end{proof}
+
+\begin{definition}\label{def:loc-tests}
+The \emph{cut} for a path requires regularity and that it stay
+within $Rs$ of its lifted end. Fix a small absolute $c_0>0$ as
+in Lemma~\ref{lem:loc-survive}. In the closed slab a slot is
+\emph{eligible} if it is regular, stays within $Ds$ of its lifted end,
+its start and end are each at distance greater than $r$ from all other
+points in their respective tuples, and its scores $A^-$ at its start
+and $A^+$ at its end are both at most $c_0$. Scores include the path
+itself. Fix $0<\varepsilon<1/2$. A cell is \emph{usable} if
+\begin{enumerate}[label=(\roman*)]
+\item its end count lies in $[b_-m,b_+m]$,
+\item it has only regular visitors and at most $Hm$ visitors,
+\item at least $1-\varepsilon$ of its end slots are eligible.
+\end{enumerate}
+The stricter test keeps the same count interval, uses $Hm/2$,
+$c_0/2$ and requires eligible fraction $\ge1-\varepsilon/2$.
+A cell is \emph{defective} if its count is outside
+$[2b_-m,b_+m/2]$, it has an irregular visitor or more than $Hm/2$
+visitors, or at least $\varepsilon/4$ of its slots are ineligible
+at score cutoff $c_0/2$. The defective test always uses actual
+inner endpoints and all actual slab paths.
+\end{definition}
+
+\begin{proposition}\label{prop:loc-defect}
+Fix $K,b_-,b_+$ as above. Take $D$ large enough that the
+coefficient in \eqref{eq:loc-macro} is at most
+$\varepsilon b_-/1000$. Next take $\zeta$ sufficiently small and $H$
+large enough in \eqref{eq:loc-many}, and then $P$ sufficiently large.
+There is $q_{\rm cl}(\rho)\to0$ as $\rho\downarrow0$ such that
+\[
+ \mathbb P_{\rm cl}(\text{all cells in }\mathcal B
+             \text{ are defective})\le q_{\rm cl}(\rho)^b .
+\]
+\end{proposition}
+
+\begin{proof}
+In a cell with the stricter visitor bound, consider slots satisfying
+regularity, the macro test and both isolation tests. Their starting
+anchors are $r$-separated and lie within $Ds$ of the cell, and their
+ends are $r$-separated in it. Every path counted in their scores
+visits this cell, since $D+A_0<A$. By Lemma~\ref{lem:loc-scores}
+the number of such slots failing either score test at $c_0/2$ is at
+most
+\[
+ C c_0^{-1} Hm(r^{-1/2}+u/r^3)
+ \le C c_0^{-1} Hm(r^{-1/2}+4K^2/(P\zeta^3)).
+\]
+It can be made smaller than $\varepsilon b_-m/8$.
+
+It follows that each defect implies a count failure, a visitor
+failure, at least $\varepsilon b_-m/16$ macro failures, or at
+least $\varepsilon b_-m/16$ nonisolated ends or starts among the
+macro-conforming slots. For starts enlarge the cell by $Ds$, at
+cost at most $C(D+2)^3$ in the volume of a coarse cover. Choose
+$\zeta$ small enough to absorb the first term in
+\eqref{eq:loc-isolation} for this enlargement. For any fixed reason
+and specified subset of $b'$ cells, the probability they all have
+this reason is at most $C\exp[-c b'\min(m,\sqrt r,\lambda_0m)]$
+by Lemmas~\ref{lem:loc-occup} and \ref{lem:loc-visits} and
+exponential Markov. In counting nonisolated starts each slot has
+only one end cell, preventing double counting. At least a fixed
+fraction of the cells have a common reason. Summing over its
+choice and the at most $2^b$ subsets gives the result, since
+$\lambda_0 m\ge c\zeta K^3\rho^{-1/3}$.
+\end{proof}
+
+\begin{lemma}\label{lem:loc-dummy}
+In each closed witness require \emph{both} dummy sites $x,z$
+to be at distance greater than $r$ from every site of the outer
+tuple $Y$, as well as to have end scores at most $c_0$.
+For the base law the two dummy sites are independently uniform on
+the torus, and their cells must pass the ordinary visitor test.
+For a uniform site $x$ independent of the slab, the probability
+it lies within $r$ of any actual end is at most $C\zeta^3$.
+The probability it lies in a cell satisfying the ordinary visitor
+test but has end score greater than $c_0$ is at most
+$CH K^2/(P c_0)$. These bounds apply separately to either
+independent dummy site.
+\end{lemma}
+\begin{proof}
+At fixed paths, the first bound follows by summing the volumes of
+$N$ balls. In each cell passing the test, at most $Hm$ paths can
+contribute and they are regular. Apply the last assertion of
+Lemma~\ref{lem:loc-scores} and divide by the cell volume. Use
+$m u/s^3\le C K^2/P$.
+\end{proof}
+
+The following locality facts will be used for the change of measure.
+Under replacement of paths on at most two simple cell paths with a
+bounded number of slots per end cell, all old and new paths being on
+their cuts, the number of visitors to a given cell changes by at most
+a constant depending on $R$ and the multiplicity bound. The existence
+of an irregular visitor is unchanged. The score of a given anchor
+changes by $O_R(r^{-1/2})$ by Lemma~\ref{lem:loc-scores}.
+Indeed only altered paths whose ends lie within $(A+R+2)s$
+of the cell or $(A_0+R)s$ of the anchor can matter. The same estimates
+allow a bounded number of additional exceptional ends. Thus these
+changes fit the strict margins as $\rho$ decreases. When end tuples
+used for isolation are unchanged and unordered starts are unchanged,
+the eligibility of an unaltered macro-conforming slot is exactly
+unchanged away from these neighborhoods, enlarged by $Ds$ to include
+its starting anchor. A macro failure remains ineligible.
+Cell index distance $R_*=\lceil1000R\rceil$ suffices including
+rounding and one neighboring-cell reassignment.
+
+\subsection{Uniform survival of a proposed bridge}
+
+\begin{lemma}\label{lem:loc-survive}
+Suppose $S,E$ have distance at most $(D+10)s$.
+Write $\pi_{S,E}$ for the probability bridge of the nearest lift
+of duration $\delta$. Let $\mathcal F$ be any fixed family of
+untouched paths, with at most $Hm$ visitors to the cell of $E$,
+all these visitors regular. Suppose that the two anchors are
+more than $r$ from the corresponding endpoints in $\mathcal F$
+and that
+\[
+ A^-(S;\mathcal F)\le c_0,\qquad A^+(E;\mathcal F)\le c_0.
+\]
+For sufficiently small absolute $c_0$, large fixed $P$, and then
+sufficient dilution,
+\begin{equation}\label{eq:loc-survive}
+ \pi_{S,E}(\text{cut and no contact with }\mathcal F)\ge p_*>0 .
+\end{equation}
+Here $p_*$ may depend on the fixed cutoffs. For any one other
+\emph{fixed} regular path $\omega$ with corresponding endpoints more than $r$
+away, the $\pi_{S,E}$ probability of contact with $\omega$ on the cut is at
+most $C(D)r^{-1/2}$. In particular the first bound, with $p_*/2$,
+allows any fixed bounded number of such additional paths.
+\end{lemma}
+
+\begin{proof}
+We work in the lifts and count contacts after projection. Take $L$
+large compared with $As$. For the last assertion there is no contact
+on the two microscopic intervals by the endpoint restraints. Up to
+$\delta/2$ the law of the bridge is dominated by $C(D)$ times the
+free walk by \eqref{eq:loc-heat}--\eqref{eq:loc-clt} and the Markov
+property. Apply the one-path dyadic argument of
+Lemma~\ref{lem:loc-scores} at zero drift to $\delta/2$.
+Repeat in reverse. By the same domination the chance that the
+bridge is irregular is $o_\rho(1)$.
+
+To obtain \eqref{eq:loc-survive} against the whole background,
+choose independent intermediate sites uniformly in the lattice
+cubes of radius $s$ about the $P-1$ equally spaced intermediate
+points of the segment from $S$ to $E$. Given these waypoints,
+use independent walk bridges on successive intervals of duration $u$.
+This law is dominated by $C(P,D)\pi_{S,E}$. Indeed every waypoint mass
+is at most $Cs^{-3}$, the full transition probability is at most
+$Cs^{-3}$, and each step transition probability is at least
+$c(P)s^{-3}$ by \eqref{eq:loc-clt}, since successive displacements
+are at most $3s$.
+
+For any step with random terminal waypoint, given its starting point,
+the step law is dominated by an \emph{absolute} constant $C_1$ times
+$\mathcal W_a$ from that point $a$. The drifted endpoint density
+averaged over the drift cube is at least $c s^{-3}$ at every target site.
+Indeed integrate the lower bound $c u^{-3/2}$ of
+\eqref{eq:loc-clt} over velocities within $1/\sqrt u$ of the required
+displacement divided by $u$. These velocities have relative volume
+$\ge c(\sqrt u/s)^3$. Conditional on a lifted endpoint the tilted and
+untilted bridges coincide, since the likelihood ratio of the walks
+is an exponential depending only on displacement and time. Reverse
+the last step for the same conclusion.
+
+Call a step bad if it leaves the ball of radius $Rs$ about $E$ or
+hits a member of $\mathcal F$ visiting the end cell during the time
+interval $[t_0,\delta-t_0]$, meaning that only contacts in that
+interval are tested and all visitors over the full slab are included.
+The escape probability is at most $C e^{-cP}$. Indeed starts of
+steps are within $(D+11)s$ of $E$, deterministic drift travel is at
+most $4s$, and the centered walk excursion bound applies, also to
+the reversed last step. On the first and last steps the probability
+of a hit \emph{without escape} is at most $C_1 c_0$. Indeed the
+contact then lies within $(R+D+10)s<A_0s$ of the corresponding
+anchor, so its target is counted in the score. Escapes have already
+been charged. On each interior step integrate the starting
+site, of density at most $C/s^3$, independently of the dominating
+drift. Hence the projected position has maximal mass $\le C/s^3$
+at each time. Initial coincidences, jumps of the target (at most
+$100u$), and jumps of the walk therefore cost at most
+$C(1+u)/s^3$ per visitor by the same jump argument as before.
+The sum over visitors is at most $C H K^2/P$ for large $s$.
+Choose $c_0$ small and $P$ large so each bad probability is below
+$1/10$, increasing $P$ as required in the preceding tests.
+
+Each bad event is independent of all events at least two steps
+earlier together, since steps use just their endpoint waypoints
+and a fresh independent bridge randomization. Inductively, conditional
+on success of all preceding steps, the probability of failure of
+the next is at most $(1/10)/(4/5)<1/5$, by dropping the immediately
+preceding condition in the numerator. Thus all steps succeed with
+probability at least $(4/5)^P$. Returning to the original bridge
+costs only the fixed domination factor $C(P,D)$. Subtract its
+$o_\rho(1)$ probability of irregularity. On the resulting event
+the boundary restraints exclude the omitted early and late contacts
+with visitors, and the macro restraint excludes contacts with
+nonvisitors. This proves the positive lower bound.
+\end{proof}
+
+\begin{lemma}\label{lem:loc-restore}
+Consider a family of bridges with a common untouched background, with
+the endpoint, score and visitor hypotheses of
+Lemma~\ref{lem:loc-survive} for each row, including each row to be
+added. Assume that the
+starts are mutually more than $r$ apart and so are the ends, and that
+at most a fixed number of other selected paths can meet any one on
+their cuts. Some selected paths can be fixed on their cuts. Under
+the product bridge law with cuts and any subset of incident
+repulsive pair weights imposed, whenever its normalizer is positive,
+every integrated single-path law
+conditional on the others has density at most $2/p_*$ relative to
+its original probability bridge. Adding one pair weight with an
+integrated endpoint costs a factor at least $1-Cr^{-1/2}$ in the
+normalizing integral. Adding an entire new bridge with its cut,
+its background and any of its pair weights costs at least $p_*/2$.
+\end{lemma}
+\begin{proof}
+Every conditional normalizing factor lies between $p_*/2$ and one
+by the survival estimate, using zero contacts with the fixed family
+and the bounded number of possible neighbors. The conditional
+density bound follows. For a missing pair weight, condition on all
+paths except an integrated one of the pair. The weight loss is at
+most the indicator of contact, so the single-path bound and the
+last assertion of Lemma~\ref{lem:loc-survive} give the claimed cost.
+Integrating a new bridge last gives the final assertion directly.
+\end{proof}
+
+\subsection{Transfer of defects to an open slab}
+For two cells $a,b$, take the closed slab, sum over a label $i$ with
+outer endpoint $Y_i\in b$, replace only its inner end by a site of
+$a$ summed with counting measure, and multiply by $1/(NV)$.
+The paths and all interactions in the slab use the actual inner
+ends. The outer kernel still uses $Y$. Call this measure $\mu_{ab}$,
+retaining the label if desired.
+
+\begin{lemma}\label{lem:loc-transfer}
+For any symmetric event $\mathcal E$ of actual slab paths,
+\[
+ \mu_{ab}(\mathcal E)\le C M^{-2}
+             \mathbb P_{\rm cl}(\mathcal E)^{1/4}.
+\]
+In particular, requiring every cell of a fixed $b'$-cell collection
+to be defective costs at most $C M^{-2}q_{\rm cl}^{b'/4}$.
+\end{lemma}
+\begin{proof}
+This is the lattice form of \cite[Proposition 7.3]{OAIdu}.
+Write $H_N$ for the original Hamiltonian,
+$K_{\mathcal E}$ for the tested slab kernel, and
+$B_{\mathcal E}=K_{\mathcal E}e^{-(\beta/2-\delta)H_N}$, with the
+actual inner ends indexing rows of the kernel. Symmetry permits
+restriction to the symmetric space. The trace identity there is
+\[
+ NV Z_N\mu_{ab}(\mathcal E)=
+ \Tr e^{-\beta H_N/2}\,a^*(\mathbf1_b)a(\mathbf1_a) B_{\mathcal E},
+\]
+where $a(f)$ is the usual annihilation operator. Indeed the product
+of the two field operators sums the one-particle replacement over
+labels. Apply Hilbert--Schmidt Cauchy--Schwarz, using
+$a^*(\mathbf1_b)a(\mathbf1_b)\le |b|n_b$ and the same for $a$.
+The first squared norm is at most $C s^3 Z_N m$ by translation
+invariance. In the second, replace the adjoint tested kernel by
+the untested one, which increases the trace since all kernels are
+nonnegative, including after permutation averaging. This gives
+\[
+ \Tr B_{\mathcal E}^* n_a B_{\mathcal E}
+ \le \Tr e^{-(\beta-\delta)H_N}n_a K_{\mathcal E}
+ = Z_N\mathbb E_{\rm cl}(n_a\mathbf1_{\mathcal E})
+ \le C Z_N m\,\mathbb P_{\rm cl}(\mathcal E)^{1/2}.
+\]
+The last step uses the second moment in the proof of
+Lemma~\ref{lem:loc-occup}. Multiply this bound by $|a|\le Cs^3$
+for the second squared norm and use $s^3m/(NV)=M^{-2}$.
+\end{proof}
+
+\section{Lattice paths and the second moment}\label{sec:paths}
+
+\subsection{Feynman--Kac representation}
+Let $\Lambda=(\Z/L\Z)^3$, $V=L^3$, and $\Delta f(x)=\sum_{y\sim x}(f(y)-f(x))$, where $y\sim x$ means $|x-y|_2=1$ (unoriented
+axis bonds). For $U\in(0,\infty)$ the \emph{labelled} operator on the full tensor space $\ell^2(\Lambda^N)$ is
+$H^{(U)}_N=\sum_{i=1}^N(-\Delta_i)+U\sum_{i<j}\mathbf 1\{x_i=x_j\}$. Let $\mathrm{Inj}\subset\Lambda^N$ be the injective configurations and
+$P_{\rm inj}$ the coordinate projection onto $\ell^2(\mathrm{Inj})$. For $U=\infty$ put
+$H^{(\infty)}_N=P_{\rm inj}\big(\sum_i(-\Delta_i)\big)P_{\rm inj}$ on $\ell^2(\mathrm{Inj})$. Its diagonal is $6N$ for every
+configuration and its off-diagonal entries are $-1$ for single hops along axis bonds between injective configurations. Its negative
+$-H^{(\infty)}_N$ is the generator of independent walks \emph{killed} on entering $\Lambda^N\setminus\mathrm{Inj}$, not of the
+exclusion process (whose diagonal would count only the allowed moves). All these operators commute with permutations of labels. The bosonic Hamiltonians are their
+restrictions to symmetric functions; for $U=\infty$ this is $-\sum_{\langle xy\rangle}(b_x^\dagger b_y+b_y^\dagger b_x)+6N$ for
+hard-core bosons, the sum running over unoriented axis bonds. The symmetrization $P_{\rm sym}$ is applied once, to the labelled kernel.
+
+Let $\omega_1,\dots,\omega_N$ be independent continuous-time random walks on $\Z^3$ with generator $\Delta$ (rate one per edge),
+projected to $\Lambda$. With $\tau_{ij}(\omega;[0,t])=\int_0^t\mathbf 1\{\omega_i(u)=\omega_j(u)\}\,\dd u$ put
+\[
+  \Phi^{(U)}(\omega)=\exp\Big(-U\sum_{i<j}\tau_{ij}(\omega;[0,t])\Big)\quad(U<\infty),\qquad
+  \Phi^{(\infty)}(\omega)=\mathbf 1\{\omega(u)\in\mathrm{Inj}\ \forall u\in[0,t]\}.
+\]
+\begin{proposition}\label{prop:FK}
+For $U<\infty$ and $X,Y\in\Lambda^N$, and for $U=\infty$ and $X,Y\in\mathrm{Inj}$,
+\[
+ e^{-tH^{(U)}_N}(X,Y)=\mathbb E_X\big[\Phi^{(U)}(\omega);\,\omega(t)=Y\big]\ \ge0 .
+\]
+The kernel of $e^{-tH^{(U)}_N}P_{\rm sym}$ is $(N!)^{-1}\sum_\sigma e^{-tH^{(U)}_N}(X,\sigma Y)$; it is nonnegative and invariant under
+separate permutations of the two tuples. For $t>0$, as $U\uparrow\infty$, $\Phi^{(U)}\downarrow\Phi^{(\infty)}$ almost surely. Hence,
+at fixed $N$, $L$ and $t>0$, the labelled kernels converge entrywise to the kernel of $e^{-tH^{(\infty)}_N}$ extended by zero off
+$\mathrm{Inj}\times\mathrm{Inj}$.
+\end{proposition}
+\begin{proof}
+For $U<\infty$ this is the Feynman--Kac formula for the finite-state generator $\sum_i\Delta_i$ with potential
+$U\sum_{i<j}\mathbf 1\{x_i=x_j\}$. For $U=\infty$ it is the Feynman--Kac formula with killing on leaving $\mathrm{Inj}$, whose
+sub-Markov generator is $-H^{(\infty)}_N$. Nonnegativity holds because the off-diagonal entries of $-\Delta$ are nonpositive. If a path
+leaves $\mathrm{Inj}$ during $[0,t]$ (including at time $0$) it stays outside for a positive time almost surely, so some
+$\tau_{ij}>0$ and $\Phi^{(U)}\to0$. Otherwise $\Phi^{(U)}=1$. Monotonicity in $U$ is clear, and dominated convergence gives the
+kernel limit.
+\end{proof}
+The key monotonicity, used throughout this section, is
+\begin{equation}\label{eq:mono}
+  \mathbf 1\{\text{no coincidence of the paths concerned}\}\ \le\ \Phi^{(U)}\ \le\ 1\qquad(U\in(0,\infty]).
+\end{equation}
+
+\subsection{Conventions and kernel ratios}
+Bridges, lifts, the slab of length $\delta=s^2$, the closed law, $q_0$ and the measure $\mu$ are defined exactly as in
+\cite[\S5, \S9]{OAIdu}, with the following changes.
+\begin{itemize}[leftmargin=1.5em]
+\item Brownian bridges become random-walk bridges. The full torus kernels sum over \emph{all} lifts; on the cuts only the nearest
+  lift contributes (Lemma~\ref{lem:hk}), and the bridges used on the cuts are those of Lemma~\ref{lem:loc-survive}.
+\item $\dd z/V$ becomes the uniform law on sites. The dummy site $x$ is uniform on the sites of its cell.
+\item Regularity, cut, eligibility, scores and environmental tests are those of Definition~\ref{def:loc-tests}.
+\item \emph{Dummy isolation.} In \emph{each} closed witness the acceptance requires both dummy sites $x,z$ to be at distance greater
+  than $r$ from every site of the outer tuple $Y$, in addition to the score tests of \cite[\S9.1]{OAIdu} (Lemma~\ref{lem:loc-dummy}).
+  Without it a hard-core proposal can have normalizer zero.
+\item Cell sides are $\lfloor s\rfloor$ or $\lceil s\rceil$, so the factor $m$ of \cite[(26)]{OAIdu} becomes $m_a=N|a|/V$ exactly,
+  and in \cite[(34)]{OAIdu} we use only the inequality $m_a m^{-2}|b|/V\le C/N$.
+\end{itemize}
+
+\begin{lemma}\label{lem:hk}
+For $|x|\le(D+10)s$ and $\delta=s^2$ the free kernel satisfies $k_\delta(x)\in[c\,\delta^{-3/2},C\,\delta^{-3/2}]$, with $c,C$
+depending only on $D$. On the cuts only nearest lifts occur, so the free endpoint kernels factor out of every cut integral, and the
+kernel ratio \cite[(28)]{OAIdu} is at most $e^{C|h|}$.
+\end{lemma}
+\begin{proof}
+The two bounds are \eqref{eq:loc-heat} and \eqref{eq:loc-clt} at zero drift with $B=D+10$. A path on its cut stays within $Rs$ of its
+lifted end, and $L\gg Rs$, so one lift contributes. In (28) only the factors on $d$ remain, each displacement is at most $(D+10)s$, and
+$|d|\le2|h|$.
+\end{proof}
+
+\subsection{Hypotheses on the comparison fibers}
+We use the notation of \cite[\S9--\S10]{OAIdu}, recalled in Section~\ref{sec:loc-cross} below: the witnesses $C,\widehat C$, the
+open state $O$, the reverse state $B$, the tuples $I,I'$ with cell paths $P,P'$, and $h=I\cap I'$, $d=h\cup\operatorname{pred}_I(h)$,
+$j=I\setminus d$, $l=I'\setminus h$, and the untouched labels $\mathcal L$.
+
+\begin{lemma}\label{lem:fiber}
+On the nonzero domain of the second-moment integrand the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item Every path of $I\cup I'$ in $C$, $\widehat C$ and $O$ is on its cut.
+\item The start multiset of $I\cup I'$ is the same in $C,\widehat C,O,B$. Every selected start is at distance greater than $r$ from all
+  other starts and has start score at most $c_0$ against $\mathcal L$.
+\item Every ordinary selected end is at distance greater than $r$ from all other points of $Y$ and has end score at most $c_0$ against
+  $\mathcal L$. The same holds for the dummy ends $x,z$, in both witnesses.
+\item Every end cell of a label of $I\cup I'$, and each of $a,b$, has at most $Hm$ visitors from $\mathcal L$, all regular.
+\item All displacements of labels of $I\cup I'$ in $B$ are at most $(D+10)s$. (Untouched labels are not constrained.)
+\item At most $C(R)$ other paths of $I\cup I'$ can meet a given one on the cuts, and corresponding endpoints of any two distinct rows are
+  more than $r$ apart.
+\end{enumerate}
+Hence every row integrated or added in Proposition~\ref{prop:denoms} satisfies the hypotheses of Lemmas~\ref{lem:loc-survive} and
+\ref{lem:loc-restore} against $\mathcal L$, every other selected path being a fixed regular path on its cut.
+\end{lemma}
+\begin{proof}
+(i) holds by the two selections and the two proposal cuts. (ii): the two cyclic rotations of eligible starts cover the union of the
+two tuples, and eligibility includes isolation and small scores. (iii): each ordinary end is eligible in one of the witnesses; the
+dummy ends pass the dummy tests in both witnesses, because the acceptance indicator inside $h_\gamma(X,I)$ is computed in $X$. (iv):
+each end cell of a selected label is a path cell, so it passes the visitor test in at least one witness, and $a,b$ pass it by
+geometric acceptance; restriction to the subfamily
+$\mathcal L$ only lowers the visitor count. This uses a usable witness cell, not the baseline comparison. Scores in (ii)--(iii) are sums
+of nonnegative contributions over paths, so they also decrease on restriction to $\mathcal L$. (v): a successor in $h$ has an eligible
+start in $C$; for a successor outside $h$ the start agrees with that in $\widehat C$; the special end $x\in a$ pairs with the start
+$S^C_{i_0}$ of the first label; this label is eligible in $C$, so $S^C_{i_0}$ lies within $Ds$ of $Y_{i_0}\in a$ and the displacement
+is at most $(D+2)s$. (vi): the two cell paths are simple, so each cell carries at most two selected labels according to the outer tuple, plus at most one
+exceptional inner endpoint (the actual inner end of $i_0$ in $O$, moved to $b$), and a path
+on its cut stays within $Rs$ of its lifted end. Endpoint separation is (ii)--(iii).
+\end{proof}
+
+\subsection{Denominators and restoration on partition functions}
+Write $Z[G,X]$ for the cut integral of probability bridges on the labels $G$ in state $X$, including the weights internal to $G$ and
+those against $\mathcal L$ only. For the denominators $Z_I(X)$ of Section~\ref{sec:loc-cross}, which include the endpoint kernels,
+write $\bar Z_I(X)=Z_I(X)/\prod_{i\in I}k_\delta(\cdot)$, dividing by the free nearest-lift endpoint kernels of the labels of $I$ in
+state $X$. Thus $\bar Z_I(X)$ is the corresponding integral of probability bridges, and no kernel is paid twice: the kernels are
+handled once, by Lemma~\ref{lem:hk}. We never condition on earlier success events: each step adds one pair weight with at least one integrated member, or one entire
+new bridge, and Lemma~\ref{lem:loc-restore} bounds the change of the normalizing integral.
+
+\begin{proposition}[Lattice form of {\cite[(29), (29a)]{OAIdu}}]\label{prop:denoms}
+On the nonzero domain, with constants uniform in $U\in(0,\infty]$ given the hypotheses (which come from Section~\ref{sec:lattice-local}
+and need $U\ge U_0$; the constants then depend only on $U_0$):
+\begin{enumerate}[label=(\alph*)]
+\item $\bar Z_{I'}(O)\ge Z[l,O]\exp(-C|h|-Cr^{-1/2}J)$;
+\item $\bar Z_{I}(O)\ge Z[j,C]\exp(-C|h|-Cr^{-1/2}J)$, using $O_j=C_j$;
+\item fix $\mathcal L$, $B_l=C_l$ and $B_{j\setminus j_n}$, where $j_n$ contains the $j$ labels whose end cells are within $2R+5$ of
+  $l$. Then the cut integral over $B_{j_n}$ with its internal weights and its weights to $\mathcal L$ and to $B_{j\setminus j_n}$ is at
+  most $\exp(C|h|+Cr^{-1/2}J)$ times the cut integral over $(B_{j_n},B_d)$ with all weights incident to $j_n\cup d$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:fiber} each row below meets the hypotheses of Lemma~\ref{lem:loc-restore}, and each normalizer stays positive. Pairs
+whose end cells are more than $2R+5$ apart cannot meet on the cuts. By simplicity there are at most $C(R)J$ near pairs between $l$ and
+$j$, and at most $C(R)|h|$ near pairs involving $d$.
+
+(a) Start from $Z[l,O]$. First add, one at a time, the missing pairs from the integrated $l$ to the frozen paths of $j$ and $d\setminus h$:
+each costs at least $1-Cr^{-1/2}$. Then add the paths of $h$ one at a time, each as an entire new bridge with its cut, its background
+$\mathcal L$ and all its pair weights to $l$, $j$, $d\setminus h$ and the earlier $h$: each costs at least $p_*/2$. The result is
+$\bar Z_{I'}(O)$, and $(1-Cr^{-1/2})^{C(R)(J+|h|)}(p_*/2)^{|h|}\ge\exp(-C|h|-Cr^{-1/2}J)$.
+
+(b) Start from $Z[j,O]=Z[j,C]$. Add the missing pairs from the integrated $j$ to the frozen $l$, at cost $1-Cr^{-1/2}$ each. Then add the
+paths of $d$ one at a time, with cut, background and all pair weights to $l$, $j$ and the earlier $d$, at cost $p_*/2$ each; $|d|\le2|h|$.
+
+(c) Start from the partially frozen $j_n$ integral on the left. Add the missing pairs from the integrated $j_n$ to the frozen $l$, at cost
+$1-Cr^{-1/2}$ each. Then add the paths of $d$ one at a time, with cut, background $\mathcal L$, and pair weights to $l$, to the frozen
+$j\setminus j_n$, to $j_n$ and to the earlier $d$, at cost $p_*/2$ each. No path of $j\setminus j_n$ can meet $l$. This pays a fixed
+cost $O_R(|h|)$ times and a vanishing cost $O_R(J)$ times.
+\end{proof}
+
+\begin{remark}
+In \cite{OAIdu} these bounds come from Jensen's inequality with expected interactions. That route fails for $U=\infty$ and is not uniform
+as $U\to\infty$. The chains above use only \eqref{eq:mono} through Lemma~\ref{lem:loc-restore}, so they cover soft and hard cores at once.
+For hard spheres in the continuum, \cite{OAIgs} already uses bridge laws conditioned on avoiding the frozen paths; the lattice chains
+above are the counterpart that is uniform for every $U\ge U_0$.
+\end{remark}
+
+\subsection{Stability of the selection constraints}
+In $B$ use the outer tuple $Y$, including $Y_e$, for cell counts and end isolation, and declare the exceptional slot $e$ ineligible.
+All actual paths, including the exceptional one, enter scores and visitor tests. Let $S_0(B)$ be the unusable cells under
+Definition~\ref{def:loc-tests}, and $S_1(B)$ those failing its stricter test (same count interval, visitor bound $Hm/2$, score cutoff
+$c_0/2$, eligible fraction $1-\varepsilon/2$). Write $S(C),S(\widehat C)$ for the unusable cells of the two witnesses.
+
+\begin{lemma}[Lattice form of {\cite[Lemma~10.2]{OAIdu}}]\label{lem:stab}
+Fix feasible data as in Proposition~\ref{prop:denoms}(c). For \emph{every} replacement of $B_{j_n},B_d$ on the cuts, and the witnesses
+$C,\widehat C$: $S(C),S(\widehat C)\subseteq S_1(B)$; $S(C)=S_0(B)$ outside distance $R_*$ of $P$; and $S(\widehat C)=S_0(B)$ outside
+distance $R_*$ of $P'$. In these far cells all eligibility indicators and eligible counts agree as well.
+\end{lemma}
+\begin{proof}
+The state $C$ differs from $B$ only on $I$, and $\widehat C$ only on $l,d,j_n$. Every changed path satisfies its cut, so it is regular
+and stays within $Rs$ of its lifted end. Its end cell lies within $2R+5$ of $P$ or $P'$; the special end lies in $a$. Each cell carries
+at most two changed slots, one from each simple cell path. We check each test of Definition~\ref{def:loc-tests}.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Counts.} They use the outer tuple $Y$, which is the same in all states.
+\item \emph{Visitors.} A changed path can visit the $As$-neighbourhood of a cell $Q$ only if its end cell is within $(R+A+2)s$ of $Q$.
+  At most $C(R)$ changed slots qualify, so visitor counts change by at most $C(R)\le Hm/2$ for $\rho$ small. Changed paths are regular,
+  so the existence of an irregular visitor is unchanged.
+\item \emph{Scores.} Scores are computed from the actual paths. By Lemma~\ref{lem:loc-scores} each regular path contributes at most
+  $Cr^{-1/2}$ to a score, even when it passes close to the anchor. At most $C(R)$ changed paths can contribute, so every score at an
+  unchanged anchor changes by at most $C(R)r^{-1/2}\le c_0/2$ for $\rho$ small.
+\item \emph{Regularity and macro radius $Ds$} are properties of a slot's own path, and unchanged slots keep their paths.
+\item \emph{Isolation.} The start tuple is unchanged as an unordered tuple, and the outer ends are unchanged. The exceptional inner end is
+  covered by the outer-end convention, and the dummy sites carry their own isolation and score tests (Lemma~\ref{lem:loc-dummy}).
+\end{enumerate}
+Hence a cell passing the stricter test in $B$ has, in either witness, the same count, at most $Hm$ visitors (all regular), scores at
+most $c_0$ at all unchanged eligible-candidate anchors, and eligible count at least $(1-\varepsilon/2)n_Q-2\ge(1-\varepsilon)n_Q$ for
+$m$ large. This proves the inclusions by contraposition.
+
+For the far equalities, take a cell $Q$ at distance more than $R_*$ from $P$ (respectively $P'$). No changed path in the respective
+comparison visits the $As$-neighbourhood of $Q$, or the $A_0s$-neighbourhood of any anchor within $Ds$ of $Q$, because
+$R+2R+5+A+A_0+D<R_*=\lceil1000R\rceil$. A slot whose anchor lies farther away fails the macro test and is ineligible in both states.
+So every test in $Q$ is computed from identical data.
+\end{proof}
+
+\subsection{The averaged opening and its second moment}\label{sec:loc-cross}
+We give the comparison in detail to identify where hard-core avoidance and lattice conventions enter. Use the cell skeletons, admissible
+ordered pairs and deterministic detours of \cite[Section 8]{OAIdu}. These are statements about $(\Z/n\Z)^3$. Admissible pairs form at
+least a fixed fraction $\upsilon>0$ of all ordered pairs. For independent skeletons $\gamma,\gamma'$ for the same pair let $J_0$ count
+vertex occurrences on either skeleton within cell distance $R_*$ of the other, counting both directions. Put
+$S_B=\sum_{z\in\gamma}\exp(-d_\infty(z,\gamma')/B)$. By \cite[Lemma 8.1]{OAIdu} there are uniform bounds
+\[
+ \mathbb E e^{\alpha J_0}\le C,\qquad
+ \mathbb E e^{\xi(B) S_B}\le C(B),\qquad
+ \alpha=c_{\rm hit}/(1+R_*)^2,\quad \xi(B)>0 .
+\]
+Take $\varepsilon=\alpha/20$, as at the start of \cite[\S8.2]{OAIdu}, which also decreases the absolute constant in $\alpha$ if necessary. The detour rule rejects if an unusable nearest-neighbor component has
+at least $n/4$ cells or either endpoint lies in a filled component. Otherwise it returns a simple path of sup-norm-one steps through
+usable cells. Its detours are adjacent to components hit by the skeleton and use at most six times their total size in vertices.
+Removing whole components not hit by the skeleton preserves acceptance and the path \cite[Lemma 8.2]{OAIdu}. By
+Proposition~\ref{prop:loc-defect} the rejection probability for fixed endpoints is bounded by
+\[
+ M(Cq_{\rm cl})^{\lceil n/4\rceil}+C\sum_{j\ge1}(j+1)^3(Cq_{\rm cl})^j .
+\]
+Indeed count connected sets by rooted tree walks, using that a fill of a $j$-cell component is in its bounding box.
+
+\begin{proposition}\label{prop:loc-second}
+There are a positive measure $\mu$ of mass $q_0=\langle u_0,\gamma^{(1)}u_0\rangle/N$ and a subprobability $\nu=f\mu$ of mass at
+least $\upsilon/2$ such that $\int f^2\,\dd\mu\le C$ uniformly in the parameters of Theorem~A after fixing the cutoffs. Here
+$0<T\le T_*(\rho)$ and $U_0\le U<\infty$; the cases $U=\infty$ and $T=0$ follow by the finite-volume limits of
+Section~\ref{sec:assembly}.
+\end{proposition}
+\begin{proof}
+We use the opening of \cite[Sections 9--10]{OAIdu}. Denote the slab starts by $S$ and the outer ends by $Y$. For $\mu$, average a label
+$i_0$ with factor $1/N$ and replace its inner end by a uniform site $z$ of the torus, keeping its outer end. The resulting trace inserts
+$N^{-1}\sum_i(|u_0\rangle\langle u_0|)_i$ and hence has mass $q_0$. Keep $i_0$ as a coordinate and add a dummy site $x$ uniform in the
+cell $a$ of $Y_{i_0}$.
+
+For $\nu$, start with the closed slab $C$ and two independent uniform sites $x,z$ of the whole torus, in cells $a,b$ respectively. On an
+admissible pair take a skeleton and adapt it as above. Require also that both dummy sites are farther than $r$ from every $Y_i$ and have
+end scores at most $c_0$; reject otherwise. Geometric acceptance ensures that $a,b$ pass the visitor test. By Lemma~\ref{lem:loc-dummy},
+the geometric bound and the fact that the pair probabilities are $(1+O(1/s))/M^2$, the accepted mass is at least $\upsilon/2$. Select a
+uniform eligible label independently in each successive path cell to get the ordered tuple $I$, starting at $i_0$. Write
+$h_\gamma(C,I)$ for the product of these choice probabilities, including the acceptance indicator (computed in $C$) and the path
+indicators. Write $(p_I S)_i=S_{\operatorname{pred}_I(i)}$ on the tuple, with cyclic predecessor, leaving other labels fixed. In the open
+state $O$ take starts $p_I S^C$, inner ends $Y$ with $Y_{i_0}$ replaced by $z$, and resample the selected paths from their original
+interacting conditional kernel on the cuts. Other paths are unchanged. The new displacements are at most $(D+10)s$ by eligibility and
+cell adjacency. The background is a subfamily of the original paths, and scores and visitor counts only decrease on restriction. The new
+starts are isolated by selection and the ends by selection and the dummy test. Inserting the selected bridges one at a time by
+Lemma~\ref{lem:loc-restore} shows that the proposal normalizer is positive, before any density is written.
+
+For fixed endpoints and complement paths, let $W_I^X$ be the product of unnormalized bridge measures on $I$ in state $X$ times all
+weights incident to $I$, each pair once. Let $Z_I(X)$ be its mass on the cuts and $c_I^X$ their indicator. Write $W(C)$ for the full
+slab measure. Inverting the permutation gives
+\[
+ f(O)=m_a\,\mathbb E_\gamma\sum_{I:\,\operatorname{first}(I)=i_0}
+ \frac{c_I^O}{Z_I(O)}\int h_\gamma(\widehat C,I)\,\dd W_I^{\widehat C},\qquad m_a=N|a|/V ,
+\]
+where $\widehat C$ has starts $p_I^{-1}S^O$, ends $Y$ and the same complement. Zero contributions are omitted. Indeed the outer kernel is
+invariant under permutation of starts, and the target's selected kernel cancels the proposal kernel before normalization. The remaining
+ratio is $(1/V)/(1/(N|a|))$. This is the counting-measure version of \cite[(26)]{OAIdu}.
+
+To evaluate $\int f\,\dd\nu$, let $I'$ be the tuple that made $O$ from $C$, and $I$ the tuple in the density, with independent skeletons
+$\gamma',\gamma$. They share the first label. Call their cell paths $P',P$. Suppressing the common outer kernel, the start and end sums,
+the expectation in the two dummy sites and skeletons, and $m_a$, the measure to integrate at fixed choices is
+\[
+ \dd W(C)\,h_{\gamma'}(C,I')\,\frac{c_{I'}^O\,\dd W_{I'}^O}{Z_{I'}(O)}\,\frac{c_I^O}{Z_I(O)}\,\dd W_I^{\widehat C}\,h_\gamma(\widehat C,I).
+\]
+Use the reverse state $B$ with starts $p_I^{-1}S^C$ and ends $Y$ except that the last label $e$ of $I$ ends at $x$. Define
+$h,d,j,l,\mathcal L$ as before Lemma~\ref{lem:fiber}, and let $J$ count near occurrences on $P,P'$ as $J_0$ does on the skeletons.
+
+By Lemma~\ref{lem:fiber} the hypotheses of Lemmas~\ref{lem:loc-survive} and \ref{lem:loc-restore} hold on the nonzero domain. By
+Lemma~\ref{lem:hk} the free endpoint kernels factor out of each integral, and their net ratio to the baseline kernels is at most
+$e^{C|h|}$. By Proposition~\ref{prop:denoms}(a),(b), the stripped denominators $\bar Z_{I'}(O)$ and $\bar Z_I(O)$ are at least
+$Z[l,O]$ and $Z[j,C]$ times $\exp(-C|h|-Cr^{-1/2}J)$. In the numerator retain the internal $\mathcal L$ weight, the $j,l$ group weights in
+$C$, the $l$ group weight in $O$ and the $j$ group weight in $\widehat C$. Dropping other weights increases the integral. The $C_j,O_l$
+groups are now normalized, and the extra $C_d,\widehat C_d,O_h$ measures are bounded by products of free probability bridges, subject
+still to the selection constraints.
+
+No path-dependent constraint must be paid for on every step. In $B$ take $B_l=C_l$ and initially $B_j=\widehat C_j$, which have the
+required endpoints by the definition of $d$. Fix $\mathcal L$, $B_l$ and $B_{j\setminus j_n}$. When an original witness exists on this
+fiber, allow \emph{every} cut replacement of $B_{j_n},B_d$. By Lemma~\ref{lem:stab}, both original unusable sets are contained in
+$S_1(B)$, and outside distance $R_*$ of $P$ (respectively $P'$) the ordinary tests and individual choices in $C$ (respectively
+$\widehat C$) coincide exactly with those in $B$. These are precisely the set and choice hypotheses of \cite[(30), Lemma 10.3]{OAIdu}.
+For clarity, join cells of $S_1$ at distance up to $K_b=2R_*+10$. Let $b_{\rm tot}$ be the sum of sizes of components coming within
+$R_*+2$ of both skeletons. Guess arbitrary bad subsets on those components, and use $S_0$ on the remaining components hit by the relevant
+skeleton. The cited combinatorial lemma lists at most $4^{b_{\rm tot}}$ pairs, includes the original paths for every replacement and
+bounds $J\le J_0+C(R_*)b_{\rm tot}$. Moreover the joint product of the two far choice weights equals the same product computed in $B$ for
+every such replacement, since each far cell is distant from the \emph{opposite} path.
+
+Bound each near choice by $[(1-\varepsilon)n_Q(Y)]^{-1}$, retaining the ordinary count restriction on both paths. On each feasible fiber
+factor out the common far product before dropping any remaining constraints. Integrate the normalized extras for a cost at most one.
+The missing $B_{j_n}$--$B_l$ pairs and the new $B_d$ paths are now restored by Proposition~\ref{prop:denoms}(c), at cost
+$\exp(C|h|+Cr^{-1/2}J)$. The given pair remains on every replacement list, and its far product is constant over these replacement integrals. On infeasible fibers the original
+integral is zero. Thus, extending the final nonnegative integral off the cuts, we have the full reverse slab measure times the list
+indicator, the far product, the near bounds, the count restriction and $\exp(C|h|+Cr^{-1/2}J)$ with enlarged constants, as in
+\cite[(32)]{OAIdu}.
+
+Change variables from $S^C$ to $S^B$ and group by $e$. At fixed baseline the lists no longer depend on other label choices. The far
+factors sum to at most one per cell. After pulling out $(1-\varepsilon)^{-J}$, a common ordinary cell costs at most $1+(e^C-1)/n_Q$ by
+separating equal from distinct label choices. At the first cell the labels must agree, costing $e^C/n_a$, and at the last one is fixed,
+costing $[1+(e^C-1)/n_b]/n_b$. Thus the sum per listed pair is $\le C m^{-2}e^{\kappa_0 J}$, with
+$\kappa_0=2\varepsilon+O(m^{-1}+r^{-1/2})$. The now unused $z$ sums to $|b|/V$. Since $m_a m^{-2}|b|/V\le C/N$, summing over $e$ and $x$
+yields at most
+\[
+ C\sum_{a,b\ {\rm admissible}}\mathbb E_{\gamma,\gamma'}e^{\kappa_0 J_0}\int e^{C'b_{\rm tot}}\,\dd\mu_{ab}.
+\]
+Passing from $Y$ to actual ends changes counts by at most one and only boundedly many isolation flags, by packing around the old and new
+site (the flags lost from an isolated set have mutually $r$-separated centers in one $r$-ball). Scores and visitor tests use the same
+actual paths. Hence each cell in $S_1$ is defective for large $m$. By Lemma~\ref{lem:loc-transfer}, the mass that a specified $k$-set is
+in $S_1$ is at most $CM^{-2}q_{\rm cl}^{k/4}$. Expand the exponential over collections of disjoint qualifying components and then drop
+disjointness in the resulting numerical bound. Root connected sets of size $k$ within $R_*+2$ of a skeleton occurrence $z$. At most
+$C(K_b)^k$ are possible, and reaching the other skeleton requires $d_\infty(z,\gamma')\le 2(R_*+2)+K_b k$. Thus the integral is at most
+$CM^{-2}\exp(\vartheta S_{K_b})$, with $\vartheta\to0$ by the geometric series in $C(K_b)e^{C'}q_{\rm cl}^{1/4}$. For small density
+$2\kappa_0\le\alpha$ and $2\vartheta\le\xi(K_b)$. Cauchy--Schwarz and the two skeleton estimates bound each expectation by $C/M^2$,
+proving the assertion after summation.
+\end{proof}
+Lemma~8.1 and the detours of \cite[\S8]{OAIdu} concern only the cell lattice $(\Z/n\Z)^3$ and are used unchanged.
+
+\section{Choice of constants and proof of Theorem~A}\label{sec:assembly}
+We assemble the finite-volume estimate and record why every constant is independent of $\rho$, $L$, $N$ and $T$ once the cutoffs below
+are fixed. Throughout, $U\in[U_0,\infty]$ for an arbitrary fixed $U_0>0$; all constants may depend on $U_0$ but not on $U$ in this range.
+
+\begin{proof}[Proof of Theorem~A]
+The change of measure of \cite[\S9]{OAIdu}, transferred in Section~\ref{sec:paths}, has total mass at least $\upsilon/2$, where
+$\upsilon>0$ is the fraction of admissible ordered cell pairs (\cite[\S8.1]{OAIdu}; a statement about $(\Z/n\Z)^3$ only). The second-moment
+bound \cite[Proposition~10.1]{OAIdu}, transferred to the lattice as Proposition~\ref{prop:loc-second} in Section~\ref{sec:paths} (denominators,
+stability and label sums) with the local inputs of Section~\ref{sec:lattice-local}, gives $\int f^2\,\dd\mu\le C_{U_0}$ with $C_{U_0}$ independent of $\rho,L,N,T$ and $U\ge U_0$. Since $\mu$ has
+total mass $q_0=\langle u_0,\gamma^{(1)}u_0\rangle/N$, Cauchy--Schwarz gives
+\[
+q_0\ \ge\ \frac{\upsilon^2}{4C_{U_0}}=:c_*(U_0)>0 .
+\]
+The parameters are chosen in the following order.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item Fix the localization multipliers of the upper density estimates and the particle-addition fraction; then $K$ large for the lower
+  density estimate, and the occupancy constants $b_-,b_+$ (Section~\ref{sec:loc-occup}). These use the discrete Neumann inverse on
+  mean-zero functions and the hole-multiplied insertion, uniformly in $U\ge U_0$.
+\item With the small marking constant $\kappa$ of Section~\ref{sec:loc-marks} fixed, fix the macro cutoff $D$, which determines
+  $R=D+30$, $A_0=10R$, $A=20R$, $R_*=\lceil1000R\rceil$ and the skeleton constants $\alpha(D)=c_{\rm hit}/(1+R_*)^2$ and
+  $\varepsilon(D)=\alpha(D)/20$ of \cite[Lemma~8.1 and the start of \S8.2]{OAIdu}. Take $D$ so large that $Ce^{-cD^2}\le\varepsilon(D)\,b_-/1000$; this is
+  possible because $\varepsilon(D)$ decreases only polynomially in $D$. Then fix the long-visitor bin threshold $h_0$, a large dyadic
+  constant (Section~\ref{sec:loc-marks}). Enlarge $D$ and $h_0$ further, if needed, so that $\kappa B_h\ge C_1K^2$ in all bins of the
+  first two markings (step~(5)).
+\item Fix the small absolute score threshold $c_0$ (Lemma~\ref{lem:loc-survive}), then the visitor constant $H$ large
+  (Definition~\ref{def:loc-tests}), then $\zeta>0$ small for the isolation tail and for the rejection of dummy anchors that are not
+  farther than $r$ from every point of the outer tuple, and finally a large fixed power of two $P$, used both in the waypoint survival
+  bound and in the dummy-score rejection; $P$ is taken so large that the score term $CHK^2/(Pc_0)$ is small compared with the
+  admissible-pair mass $\upsilon$. All these constants depend only on $U_0$. Since $\zeta$ and $H$ do not depend on each other, this
+  order is equivalent to the order $\zeta$, $H$, $P$ used in Section~\ref{sec:lattice-local}.
+\item Decrease $\rho_*(U_0)$ to satisfy every small-density restriction: $s\asymp K\rho^{-1/2}$, $m\asymp K^3\rho^{-1/2}$ and
+  $r=\zeta\rho^{-1/3}$ tend to infinity, so the variable encounter costs, which contain $r^{-1/2}$ (contact of separated jump-regular
+  lattice bridges, Lemma~\ref{lem:loc-survive}) or $m^{-1}$ (coincident choices), tend to zero, while the fixed selection part of
+  $\kappa_0=2\varepsilon+O(m^{-1}+r^{-1/2})$ is $2\varepsilon=\alpha/10$; hence $2\kappa_0\le\alpha$ and $2\vartheta(q)\le\xi(K_b)$ in the
+  second moment.
+\item At each $\rho<\rho_*$ choose $L_0(\rho,U_0)$ for all torus lifts, grids and geometric rejection bounds. For the temperature range
+  $0<T\le T_*(\rho)=\rho/\log(1/\rho)$ the slab satisfies $\beta/\delta\ge\log(1/\rho)/(4K^2)\to\infty$; with $D$ and $h_0$ taken large in
+  step~(2) and then $\rho$ small, $\kappa\min_hB_h\ge C_1K^2$ with $C_1=\max(16,8C_F+2)$ and $C_F$ the constant of \eqref{eq:loc-upper}; this
+  gives both $e^{-\beta g_h/2}\le\rho\,e^{-\kappa B_h}$ and the payment of $w+C\rho$ from $g_h/2$, which is all the local estimates
+  require (Section~\ref{sec:lattice-local}).
+  No further restriction on $T$ arises.
+\end{enumerate}
+\emph{Hard core and zero temperature.} The bound holds for every $U\in[U_0,\infty)$ with the same $c_*(U_0)$. At fixed $N$, $L$ and $T$
+the Feynman--Kac weights $\Phi^{(U)}$ decrease to $\Phi^{(\infty)}$ as $U\to\infty$ (Proposition~\ref{prop:FK}), so by monotone convergence
+the Gibbs state and its one-particle density matrix converge, on the finite-dimensional space, to those of the hard-core model; the lower
+bound passes to $U=\infty$. At fixed $N$, $L$ and $U$ the semigroup is positivity improving on the connected configuration graph, so the
+bosonic ground state is unique and the normalized Gibbs state converges to its projector as $T\to0$; the bound, uniform over
+$0<T\le T_*(\rho)$, survives at $T=0$. (For $U=\infty$ and $N<L^3$, the unlabelled $N$-point configurations of the connected graph $(\Z/L\Z)^3$ are connected under single
+nearest-neighbour hops onto empty sites: fix a spanning tree and fill the target set from its leaves inward. This gives positivity
+improvement on the bosonic subspace.)
+\end{proof}
+
+\section{A lower bound at every cell separation}\label{sec:loc-cellpair}
+\begin{theoremAprime}
+For each $U_0>0$ there are $K,c,\rho_*>0$ and, for each
+$0<\rho<\rho_*$, a volume $L_0(\rho,U_0)$ such that for
+$L\ge L_0(\rho,U_0)$,
+$\rho/2\le N/L^3\le2\rho$, $U_0\le U\le\infty$ and
+$0\le T\le T_*(\rho)$, every two distinct cells $a,b$ of the
+rounded grid of Section~\ref{sec:loc-occup} satisfy
+\[
+ \frac{1}{|a||b|}\sum_{y\in a,\ z\in b}
+       \gamma^{(1)}_{N,L,T}(y,z)\ \ge\ c\rho .
+\]
+\end{theoremAprime}
+\begin{proof}
+There are two changes to the comparison in Section~\ref{sec:paths}.
+First, for the chosen cells take a shortest coordinatewise lift of
+their displacement (a fixed one, if some coordinate difference equals
+$n/2$, so that two shortest lifts exist) and permute and reflect the axes of the cell
+lattice so it is $(w,d_2,d_3)$ with
+$1\le w\le\lfloor n/2\rfloor$ and $|d_i|\le w$. The skeleton
+construction and both estimates of \cite[Lemma~8.1]{OAIdu} apply
+with the same constants. Indeed, the velocity bound and the fresh
+dyadic block estimate use only $|d_i|/w\le1$. For the comparisons
+with the same-time transverse differences, any two first-coordinate
+levels differ by at most $w\le n/2$, so their difference in absolute
+value equals their cyclic distance. At the same level the two linear
+drifts cancel and the two deviations have absolute values at most
+$w/4$ each. Their rounded difference is at most $w/2+1<n/2$ for
+large $n$. Thus the no-wrap estimates used in that proof still hold.
+When $w=1$ the number of occurrences is bounded directly.
+The detour and rejection estimates are already uniform for fixed
+endpoints.
+
+Second, use this pair alone in the opening, keeping the original
+weights $1/V$ for $x\in a$ and $z\in b$ in the base law.
+Conditionally on these cells, geometric rejection is uniformly small.
+For any fixed site, the closed probability that some $Y_i$ is within
+$r$ is at most $(2r+1)^3 N/V\le C\zeta^3$ by translation invariance.
+The score estimate of Lemma~\ref{lem:loc-dummy} holds in each passing
+cell separately, by its proof. Thus both isolation and score tests
+in the acceptance rule cost a uniformly small probability after the
+same choices of cutoffs. The proposed mass is at least
+$c|a||b|/V^2\ge c'/M^2$. Its second moment relative to the forward
+insertion, with the dummy retained, is at most $C/M^2$: this is the
+single-pair estimate before the final sum, since the reverse insertion
+has mass and defect estimates with factor $M^{-2}$ and both skeleton
+moments are uniform. The target mass is
+$(NV)^{-1}\sum_{y\in a,z\in b}\gamma^{(1)}_{N,L,T}(y,z)$
+by the restricted one-body trace. Cauchy--Schwarz bounds it below
+by $c''/M^2$. Since $|a||b|\asymp V^2/M^2$ this proves the assertion.
+The finite-volume limits in Theorem~A give the hard-core and
+zero-temperature cases as well.
+\end{proof}
+
+\section{Chemical potentials and fields near saturation}\label{sec:field}
+
+The uniformity in the canonical theorem gives a result at an imposed
+chemical potential by direct control of the particle-number sum.
+Write $T_*(\rho)$ for the upper temperature in Theorem~A.
+For $T>0$ let $\langle\cdot\rangle_{\mu,T}$ be the grand-canonical
+Gibbs expectation for the Hamiltonian with blocks
+$H^U_{j,L}-\mu j$, retaining only $0\le j\le V$ in the hard-core case.
+Here $\mathcal N$ is the total number operator and
+$\mathcal N_0=V^{-1}\sum_{x,y}a_x^\dagger a_y$ is compressed to the
+allowed space in each sector.
+
+\begin{corollary}\label{cor:field}
+For each $U_0>0$ there are constants $a,c,C,\mu_*>0$ such that,
+for $U_0\le U\le\infty$, $0<\mu<\mu_*$ and $0<T\le T_*(a\mu)$,
+all sufficiently large tori at fixed $\mu$ satisfy
+\[
+ c\mu\le V^{-1}\langle\mathcal N_0\rangle_{\mu,T}
+ \le V^{-1}\langle\mathcal N\rangle_{\mu,T}\le C\mu .
+\]
+For the spin Hamiltonian
+$-2\sum_{\langle x,y\rangle}(S_x^xS_y^x+S_x^yS_y^y)-h\sum_x S_x^z$
+with unordered nearest-neighbor bonds, the same positive lower bound
+holds for $V^{-2}\sum_{x,y}\langle S_x^+ S_y^-\rangle_{h,T}$
+when $|h|=6-\mu$.
+\end{corollary}
+
+\begin{proof}
+Use the notation for free energies of Lemma~\ref{lem:loc-energy}
+and put $w_j=\exp((\mu j-F_j)/T)$. For $j\le V$ the normalized
+uniform sum of the occupation vectors of all $j$-subsets has zero
+interaction energy. Each directed bond contributes a hopping
+expectation $j(V-j)/(V(V-1))$, because its source must be occupied
+and its target vacant. Hence
+\[
+ F_j\le 6j-6j(V-j)/(V-1)=6j(j-1)/(V-1).
+\]
+With $\eta>0$ small and fixed, $j_1=\lfloor\eta\mu V\rfloor$ gives
+$w_{j_1}\ge\exp(\eta\mu^2 V/(4T))$ for large $V$.
+For $j<a\mu V$, \eqref{eq:loc-entropy} and nonnegativity give
+$\mu j-F_j\le(\mu+T)a\mu V+CT(1+VT^{3/2})$.
+Choose $0<a<\eta/32$. As $T_*(a\mu)=o(\mu)$, this upper bound
+is at most $\eta\mu^2 V/8$ for small $\mu$ and then large $V$,
+uniformly in $T$. At $j_2=\lceil b\mu V\rceil$, choose $b$ large
+enough that \eqref{eq:loc-lower} with $\rho=b\mu$ gives
+$F_{j_2}/j_2\ge2\mu$. Thus $w_j\le e^{-\mu j/T}$ for all
+$j\ge j_2$ by monotonicity. These estimates hold also at the hard
+core by passage to the limit in the permitted sectors.
+Consequently the mass and first moment of the normalized weights
+outside $[a\mu V,b\mu V]$ are exponentially small in $V$ at fixed
+$\mu$, by a finite sum and a geometric series respectively.
+
+For the remaining sectors apply Theorem~A at the finitely many
+densities $2^i a\mu$, $i\ge0$ with $2^i a\le b$.
+The intervals from each such density to twice that density cover
+$[a\mu,b\mu]$. The temperature ceiling is increasing there.
+Decreasing $\mu_*$ and taking the largest of finitely many volume
+thresholds proves the claim by summation.
+For hard-core bosons the chemical potential shifts the coefficient
+of $\sum_x S_x^z$ from $6$ to $6-\mu$, giving $h=\mu-6$.
+Spin reversal gives the opposite field. It interchanges the two
+orders of the raising and lowering operators, changing the normalized
+sum by at most $1/V$ by the commutator relation. Reduce $c$ if needed.
+\end{proof}
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\bibitem{OAIdu} OpenAI, \emph{A density-uniform condensate bound for dilute Bose gases}, preprint, September 27, 2026,
+  \url{https://github.com/openai/math/blob/main/preprints/A-density-uniform-condensate-bound-for-dilute-Bose-gases-September-27-2026/paper.pdf}
+\bibitem{OAIgs} OpenAI, \emph{Ground-state condensation in the dilute hard-sphere gas}, preprint, September 24, 2026,
+  \url{https://github.com/openai/math/blob/main/preprints/Ground-state-condensation-in-the-dilute-hard-sphere-gas-September-24-2026/paper.pdf}
+\bibitem{DLS} F.~J.~Dyson, E.~H.~Lieb and B.~Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic
+  interactions, \emph{J. Stat. Phys.} 18 (1978), 335--383.
+\bibitem{KLS} T.~Kennedy, E.~H.~Lieb and B.~S.~Shastry, The XY model has long-range order for all spins and all dimensions greater
+  than one, \emph{Phys. Rev. Lett.} 61 (1988), 2582--2584.
+\bibitem{ALSSY} M.~Aizenman, E.~H.~Lieb, R.~Seiringer, J.~P.~Solovej and J.~Yngvason, Bose--Einstein quantum phase transition in an
+  optical lattice model, \emph{Phys. Rev. A} 70 (2004), 023612; arXiv:cond-mat/0403240.
+\bibitem{Sankovich13} D.~P.~Sankovich, Local Gaussian domination and Bose condensation in lattice boson model, \emph{Phys. Lett. A}
+  377 (2013), 2905--2908; doi:10.1016/j.physleta.2013.08.045.
+\bibitem{Sankovich} D.~P.~Sankovich, Proof of Bose condensation for weakly interacting lattice bosons, arXiv:1806.01241.
+\bibitem{FFU} R.~Fern\'andez, J.~Fr\"ohlich and D.~Ueltschi, Mott transition in lattice boson models, \emph{Comm. Math. Phys.} 266
+  (2006), 777--795; doi:10.1007/s00220-006-0038-9.
+\bibitem{SPW} P.~Stachura, W.~Pusz and J.~Wojtkiewicz, Non-existence of Bose--Einstein condensation in Bose--Hubbard model in
+  dimensions 1 and 2, \emph{J. Math. Phys.} 61 (2020), 113303; doi:10.1063/5.0009128; arXiv:1908.09188.
+\bibitem{Hohenberg} P.~C.~Hohenberg, Existence of long-range order in one and two dimensions, \emph{Phys. Rev.} 158 (1967), 383--386.
+\end{thebibliography}
+\end{document}
