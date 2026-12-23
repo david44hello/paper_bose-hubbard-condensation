@@ -33,7 +33,7 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 18, 2026.\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25382749}{December 18, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RVGWO.LOBMB}{mathpreprints.org/RVGWO.LOBMB}
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -53,14 +53,17 @@ saturation, without any assumption on the equivalence of ensembles. The proof tr
 measures, recently developed for the continuum gas, to continuous-time lattice random walks; the new inputs are local estimates and a
 survival bound for a single bridge against all other particles, uniform for $U$ above any positive lower bound, which replace the uses of Jensen's inequality in the
 continuum argument by a normalized particle insertion, deterministic packing bounds and monotone survival products. We also show that in two dimensions this second-moment argument, with a fixed
-positive cost per route encounter, cannot give a bound uniform in the volume. The deduction of the hard-core and zero-temperature limits from the finite-repulsion positive-temperature case is verified in Lean.\footnotemark[2]
+positive cost per route encounter, cannot give a bound uniform in the volume.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{\raggedright Public chronology (all times UTC).\\
-2026-12-18, 12:45 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25382749}{doi:10.5281/zenodo.25382749} (latest version at \href{https://doi.org/10.5281/zenodo.25382748}{doi:10.5281/zenodo.25382748}); GitHub (tag v1): \url{https://github.com/david44hello/paper_bose-hubbard-condensation}\\
-2026-12-18, 13:50 UTC --- v2 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25384393}{doi:10.5281/zenodo.25384393} (GitHub tag v2 adds the Lean 4 formalization; scope and Lean source in footnote~2).\\
-2026-12-18, 15:35 UTC --- v3 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25388191}{doi:10.5281/zenodo.25388191} (GitHub tag v3; reworded the summary of the Lean 4 formalization in the Abstract and footnote~2; the Lean source is unchanged).\\
-2026-12-20 --- v4 (wording clarification; mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25452176}{doi:10.5281/zenodo.25452176}, GitHub \url{https://github.com/david44hello/paper_bose-hubbard-condensation/tree/v4} (\href{https://github.com/david44hello/paper_bose-hubbard-condensation/tree/main/timestamps}{timestamp proofs} on GitHub).}
-\footnotetext[2]{\raggedright The two-dimensional planar route obstruction, the hard-core spin-model identification, and the passage to the hard-core and zero-temperature limits from the unformalized finite-repulsion positive-temperature case are verified in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Lean source: \url{https://github.com/david44hello/paper_bose-hubbard-condensation/tree/v3/lean}). Details: Remark 2.1 and the identification of hard-core bosons with the XY model in Corollary C are proved in Lean, and so is the deduction of Theorem A, Theorem A$'$ and Corollary C from the case of Theorem A$'$ with finite repulsion and positive temperature; that case, which rests on the path-measure estimates of Sections 4 and 5, is stated in Lean and remains unproved there.}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_bose-hubbard-condensation/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-18, 12:45 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25382749}{doi:10.5281/zenodo.25382749} (latest \href{https://doi.org/10.5281/zenodo.25382748}{25382748}) $\cdot$ \href{https://github.com/david44hello/paper_bose-hubbard-condensation/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.04104}{Hexagon 2612.04104}
+\item \textbf{2026-12-18, 13:50 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25384393}{doi:10.5281/zenodo.25384393} $\cdot$ \href{https://github.com/david44hello/paper_bose-hubbard-condensation/tree/v2}{GitHub v2}
+\item \textbf{2026-12-18, 15:35 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25388191}{doi:10.5281/zenodo.25388191} $\cdot$ \href{https://github.com/david44hello/paper_bose-hubbard-condensation/tree/v3}{GitHub v3}
+\item \textbf{2026-12-20, 14:07 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25452176}{doi:10.5281/zenodo.25452176} $\cdot$ \href{https://github.com/david44hello/paper_bose-hubbard-condensation/tree/v4}{GitHub v4}
+\item \textbf{2026-12-23, 03:06 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25550277}{doi:10.5281/zenodo.25550277} $\cdot$ \href{https://github.com/david44hello/paper_bose-hubbard-condensation/tree/v5}{GitHub v5}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_bose-hubbard-condensation/tree/v3/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 8 of 12 checked statements are proved unconditionally (Remark~2.1 on the planar grid and on square tori, the identification with the XY model in Corollary~C for side length at least~3, and steps of the proofs of Theorem~A and Corollary~8.1), and 4 (the passage to hard core and to zero temperature in Theorems~A and~A$'$, and the deduction of Corollary~C from Theorem~A) are proved from the case of Theorem~A$'$ with finite repulsion and positive temperature, which this paper proves by hand in~Sections~4 and~5, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~A and~A$'$, Corollaries~C and~8.1, and the lemmas and propositions of~Sections~4 and~5 are not formalized as stated.}
 \setcounter{footnote}{2}
 
 \section{Introduction}
@@ -1529,7 +1532,7 @@ sum by at most $1/V$ by the commutator relation. Reduce $c$ if needed.
 
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{99}
 \bibitem{OAIdu} OpenAI, \emph{A density-uniform condensate bound for dilute Bose gases}, preprint, September 27, 2026,
